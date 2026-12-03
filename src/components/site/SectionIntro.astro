@@ -1,0 +1,26 @@
+---
+/** Label + giant uppercase heading on the left, short description bottom-right. */
+import { cn } from '@/lib/cn';
+
+export interface Props {
+  label: string;
+  lines: readonly string[];
+  description?: string;
+  /** h1 for page heroes (bigger), h2 for in-page sections */
+  as?: 'h1' | 'h2';
+  id?: string;
+  class?: string;
+}
+
+const { label, lines, description, as: Tag = 'h2', id, class: className }: Props = Astro.props;
+---
+
+<div class={cn('container-ds grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-end', className)}>
+  <div>
+    <p class="text-label text-current">{label}</p>
+    <Tag id={id} class={cn('mt-5', Tag === 'h1' ? 'text-display' : 'text-h1')}>
+      {lines.map((line) => <span class="block">{line}</span>)}
+    </Tag>
+  </div>
+  {description && <p class="max-w-md text-[17px] leading-[1.65] lg:justify-self-end">{description}</p>}
+</div>

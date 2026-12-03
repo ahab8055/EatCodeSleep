@@ -1,7 +1,6 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
 import Container from '@/components/ui/Container.astro';
-import Heading from '@/components/ui/Heading.astro';
 import { buildCanonicalUrl } from '@/utils/seo';
 
 const canonical = buildCanonicalUrl('/privacy');
@@ -22,13 +21,11 @@ const updated = 'July 14, 2026';
     },
   }}
 >
-  <section class="relative overflow-hidden pt-24 md:pt-28" aria-labelledby="privacy-heading">
-    <Container class="relative z-10 max-w-3xl pb-20 md:pb-28">
-      <p class="text-label text-secondary">Legal</p>
-      <Heading as={1} size="lg" id="privacy-heading" class="mt-4">
-        Privacy Policy
-      </Heading>
-      <p class="mt-4 text-muted">Last updated: {updated}</p>
+  <section class="paper" aria-labelledby="privacy-heading">
+    <Container class="max-w-3xl pb-20 pt-16 md:pb-28 md:pt-20">
+      <p class="text-label text-red">Legal</p>
+      <h1 id="privacy-heading" class="text-h1 mt-4">Privacy Policy</h1>
+      <p class="mt-4 font-mono text-xs text-muted">Last updated: {updated}</p>
 
       <div class="prose-legal mt-10 space-y-8 text-muted">
         <section>

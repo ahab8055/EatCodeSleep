@@ -1,10 +1,8 @@
 import type {
   ContactChoiceOption,
-  ContactCtaContent,
   ContactHeroContent,
   ContactOption,
   ContactProcessStep,
-  ContactTrustItem,
 } from '@/types/contact';
 import { SITE } from '@/lib/constants';
 import { buildCanonicalUrl } from '@/utils/seo';
@@ -127,37 +125,6 @@ export const contactProcessSteps: ContactProcessStep[] = [
     description: 'Our team starts creating your product.',
   },
 ];
-
-export const contactTrustItems: ContactTrustItem[] = [
-  {
-    id: 'senior-engineering',
-    title: 'Senior Engineering',
-    description: 'Experienced developers focused on quality.',
-  },
-  {
-    id: 'modern-technology',
-    title: 'Modern Technology',
-    description: 'Using current tools and proven architectures.',
-  },
-  {
-    id: 'transparent-communication',
-    title: 'Transparent Communication',
-    description: 'Clear updates throughout development.',
-  },
-  {
-    id: 'long-term-support',
-    title: 'Long-Term Support',
-    description: 'Helping products evolve after launch.',
-  },
-];
-
-export const contactCta: ContactCtaContent = {
-  heading: 'Ready to turn your idea into reality?',
-  description:
-    "Let's discuss how software, AI, and automation can help your business grow.",
-  primaryCta: { label: 'Book a Call', href: siteConfig.bookingUrl },
-  secondaryCta: { label: 'Send Project Details', href: '#project-form' },
-};
 
 export const contactFormCopy = {
   title: 'Project Builder',

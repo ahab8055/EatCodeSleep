@@ -81,25 +81,6 @@ export function organizationJsonLd(): JsonLdProps {
   };
 }
 
-/** FAQPage JSON-LD from FAQ section content. */
-export function faqPageJsonLd(
-  items: Array<{ question: string; answer: string }>,
-): JsonLdProps {
-  return {
-    type: 'FAQPage',
-    data: {
-      mainEntity: items.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
-    },
-  };
-}
-
 export function websiteJsonLd(): JsonLdProps {
   return {
     type: 'WebSite',

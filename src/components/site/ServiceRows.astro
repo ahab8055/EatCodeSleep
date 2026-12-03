@@ -1,0 +1,44 @@
+---
+/** Numbered expertise list; row 03 sits on ink, any row inverts on hover. */
+import { services } from '@/data/services';
+
+export interface Props {
+  /** Max tech tags per row (home shows a short list) */
+  maxTags?: number;
+  /** Render rows as anchor targets (services page) */
+  anchors?: boolean;
+}
+
+const { maxTags = 6, anchors = false } = Astro.props;
+---
+
+<ol class="border-t border-white/20">
+  {
+    services.map((service, i) => {
+      const tags = service.technologies.slice(0, maxTags);
+      const half = Math.ceil(tags.length / 2);
+      return (
+        <li
+          id={anchors ? service.id : undefined}
+          class:list={[
+            'group scroll-mt-6 border-b border-white/20 transition-colors duration-200 hover:bg-ink',
+            i === 2 && 'bg-ink',
+          ]}
+        >
+          <div class="container-ds grid gap-4 py-8 md:grid-cols-[110px_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,0.8fr)] md:gap-6 md:py-9">
+            <span class:list={['font-mono text-xs', i === 2 ? 'text-red-soft' : 'text-white/80 group-hover:text-red-soft']}>
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="text-h3 max-w-[14ch] text-white">{service.title}</h3>
+            <p class="max-w-md text-[15px] leading-[1.6] text-white">{service.description}</p>
+            <p class="font-mono text-[10px] leading-[1.9] text-white/70">
+              {tags.slice(0, half).join(' · ')}
+              <br />
+              {tags.slice(half).join(' · ')}
+            </p>
+          </div>
+        </li>
+      );
+    })
+  }
+</ol>

@@ -38,3 +38,10 @@ export const primaryNav: NavItem[] = [
   { label: 'Insights', href: '/blog/' },
   { label: 'Contact', href: '/contact/' },
 ];
+
+export const heroStats = [
+  { value: '50+', label: 'Projects delivered' },
+  { value: '98%', label: 'Client satisfaction' },
+  { value: '<24h', label: 'Average response' },
+  { value: '85%', label: 'Long-term partnerships' },
+] as const;

@@ -1,12 +1,13 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
-import WorkHero from '@/components/work/WorkHero.astro';
-import FeaturedProjects from '@/components/work/FeaturedProjects.astro';
-import CaseStudyPreview from '@/components/work/CaseStudyPreview.astro';
-import CaseStudyGrid from '@/components/work/CaseStudyGrid.astro';
-import TechnologyList from '@/components/work/TechnologyList.astro';
-import WorkCTA from '@/components/work/WorkCTA.astro';
-import { workPageJsonLd, workPageSeo } from '@/data/projects';
+import SectionIntro from '@/components/site/SectionIntro.astro';
+import ProjectMedia from '@/components/work/ProjectMedia.astro';
+import CtaPaper from '@/components/site/CtaPaper.astro';
+import { featuredProjects, projects, workPageJsonLd, workPageSeo } from '@/data/projects';
+
+const featuredIds = new Set(featuredProjects.map((p) => p.id));
+const otherProjects = projects.filter((p) => !featuredIds.has(p.id));
+const isExternal = (href: string) => href.startsWith('http');
 ---
 
 <MainLayout
@@ -26,120 +27,90 @@ import { workPageJsonLd, workPageSeo } from '@/data/projects';
     jsonLd: workPageJsonLd,
   }}
 >
-  <WorkHero />
-  <FeaturedProjects />
-  <CaseStudyPreview />
-  <CaseStudyGrid />
-  <TechnologyList />
-  <WorkCTA />
-</MainLayout>
+  <section class="red border-b border-white/20 pb-16 pt-16 md:pt-24" aria-labelledby="work-heading">
+    <SectionIntro
+      as="h1"
+      id="work-heading"
+      label="Featured work"
+      lines={['Products', 'built', 'for real', 'impact.']}
+      description="Every project is designed around performance, scalability, usability, and measurable business results."
+    />
+  </section>
 
-<script>
-  import {
-    initProjectFilter,
-    playWorkHero,
-    playWorkReveal,
-    startWorkAmbient,
-  } from '@/lib/work-page-animations';
-  import { gsap } from '@/lib/gsap';
-  import { getPrefersReducedMotion } from '@/hooks/useReducedMotion';
-  import { ANIMATION } from '@/lib/constants';
-
-  function initWorkPage(): void {
-    const main = document.querySelector('main');
-    if (!main) return;
-
-    const hero = document.querySelector<HTMLElement>('[data-work-hero]');
-    if (hero) playWorkHero(hero);
-
-    const featured = document.querySelector<HTMLElement>('[data-featured-projects]');
-    if (featured) {
-      playWorkReveal(
-        featured,
-        '[data-section-line], [data-section-label], [data-section-description]',
-        'featuredHeaderAnimated',
-        '[data-section-heading]',
-      );
-      playWorkReveal(
-        featured,
-        '[data-featured-card]',
-        'featuredCardsAnimated',
-        '[data-featured-grid]',
-      );
-    }
-
-    const preview = document.querySelector<HTMLElement>('[data-case-study-preview]');
-    if (preview) {
-      playWorkReveal(
-        preview,
-        '[data-section-line], [data-section-label], [data-section-description]',
-        'previewHeaderAnimated',
-        '[data-section-heading]',
-      );
-      playWorkReveal(
-        preview,
-        '[data-case-study-step]',
-        'previewStepsAnimated',
-        '[data-case-study-steps]',
-      );
-    }
-
-    const grid = document.querySelector<HTMLElement>('[data-case-study-grid]');
-    if (grid) {
-      playWorkReveal(
-        grid,
-        '[data-section-line], [data-section-label], [data-section-description]',
-        'gridHeaderAnimated',
-        '[data-section-heading]',
-      );
-      playWorkReveal(
-        grid,
-        '[data-case-study-card]',
-        'gridCardsAnimated',
-        '[data-case-study-list]',
-      );
-      initProjectFilter(grid);
-    }
-
-    const tech = document.querySelector<HTMLElement>('[data-work-technologies]');
-    if (tech) {
-      playWorkReveal(
-        tech,
-        '[data-section-line], [data-section-label], [data-section-description]',
-        'techHeaderAnimated',
-        '[data-section-heading]',
-      );
-      playWorkReveal(
-        tech,
-        '[data-work-tech-group]',
-        'techGroupsAnimated',
-        '[data-work-tech-groups]',
-      );
-    }
-
-    const cta = document.querySelector<HTMLElement>('[data-work-cta]');
-    if (cta) {
-      const panel = cta.querySelector<HTMLElement>('[data-work-cta-panel]');
-      if (panel && !getPrefersReducedMotion() && cta.dataset.ctaAnimated !== 'true') {
-        cta.dataset.ctaAnimated = 'true';
-        gsap.fromTo(
-          panel,
-          { opacity: 0, y: 24, scale: 0.985 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: ANIMATION.duration.slow,
-            ease: ANIMATION.ease.power3,
-            scrollTrigger: { trigger: panel, start: 'top 85%', once: true },
-          },
-        );
-      }
-    }
-
-    startWorkAmbient(main);
+  {
+    featuredProjects.map((project, i) => (
+      <article class:list={['border-b border-white/20', i % 2 === 1 ? 'ink' : 'red']} aria-labelledby={`p-${project.id}`}>
+        <div class="container-ds grid gap-8 py-10 md:py-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)_minmax(0,0.55fr)] lg:items-center lg:gap-9">
+          <a href={`/work/${project.id}/`} class="block" tabindex="-1" aria-hidden="true">
+            <ProjectMedia
+              loomId={project.loomId}
+              image={project.image}
+              alt={project.imageAlt}
+              caption={`screenshot — ${project.title}`}
+            />
+          </a>
+          <div>
+            <p class:list={['text-label', i % 2 === 1 ? 'text-red-soft' : 'text-white']}>{project.category}</p>
+            <h2 id={`p-${project.id}`} class="font-display mt-3 text-4xl leading-none tracking-[-0.04em] md:text-5xl">
+              <a href={`/work/${project.id}/`} class="hover:underline">{project.title}</a>
+            </h2>
+            <p class="mt-4 max-w-lg text-[15px] leading-[1.65]">{project.description}</p>
+            <p class="mt-4 font-mono text-[10px] text-white/70">{project.technologies.join(' · ')}</p>
+          </div>
+          <dl class="space-y-4 border-white/25 lg:border-l lg:pl-6">
+            {project.caseStudy?.stats.map((stat) => (
+              <div class="flex flex-col-reverse">
+                <dt class="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-white/70">{stat.label}</dt>
+                <dd class="font-display text-xl font-extrabold">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </article>
+    ))
   }
 
-  initWorkPage();
-  document.addEventListener('astro:page-load', initWorkPage);
-</script>
+  <section class="red py-16 md:py-20" aria-labelledby="more-work-heading">
+    <div class="container-ds">
+      <p class="text-label">More projects</p>
+      <h2 id="more-work-heading" class="text-h2 mt-4">Shipped across web, mobile & AI.</h2>
+      <div class="mt-10">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b border-white/40 font-mono text-[10px] uppercase tracking-[0.25em] text-white/80">
+              <th scope="col" class="py-3 pr-4 font-normal">Project</th>
+              <th scope="col" class="hidden py-3 pr-4 font-normal sm:table-cell">Category</th>
+              <th scope="col" class="hidden py-3 pr-4 font-normal md:table-cell">Stack</th>
+              <th scope="col" class="py-3 font-normal"><span class="sr-only">Link</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              otherProjects.map((project) => (
+                <tr class="border-b border-white/20 transition-colors hover:bg-ink">
+                  <th scope="row" class="py-4 pr-4 font-display text-base font-extrabold">{project.title}</th>
+                  <td class="hidden py-4 pr-4 text-sm text-white/85 sm:table-cell">{project.category}</td>
+                  <td class="hidden py-4 pr-4 font-mono text-[10px] text-white/70 md:table-cell">{project.technologies.slice(0, 4).join(' · ')}</td>
+                  <td class="py-4 text-right">
+                    {isExternal(project.href) && (
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-mono text-[10px] uppercase tracking-[0.2em] underline-offset-4 hover:underline"
+                      >
+                        Visit ↗<span class="sr-only"> {project.title}</span>
+                      </a>
+                    )}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <CtaPaper />
+</MainLayout>

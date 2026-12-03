@@ -1,0 +1,152 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import ProjectMedia from '@/components/work/ProjectMedia.astro';
+import Button from '@/components/ui/Button.astro';
+import { caseStudyProjects } from '@/data/projects';
+import { buildCanonicalUrl } from '@/utils/seo';
+import { SITE } from '@/lib/constants';
+
+export async function getStaticPaths() {
+  return caseStudyProjects.map((project, index) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      next: caseStudyProjects[(index + 1) % caseStudyProjects.length],
+    },
+  }));
+}
+
+const { project, next } = Astro.props;
+const caseStudy = project.caseStudy!;
+const canonical = buildCanonicalUrl(`/work/${project.id}`);
+const domain = project.href.startsWith('http') ? new URL(project.href).hostname.replace(/^www\./, '') : '';
+
+const breadcrumbJsonLd = {
+  type: 'BreadcrumbList',
+  data: {
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: buildCanonicalUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: buildCanonicalUrl('/work') },
+      { '@type': 'ListItem', position: 3, name: project.title, item: canonical },
+    ],
+  },
+};
+
+const caseStudyJsonLd = {
+  type: 'CreativeWork',
+  data: {
+    name: project.title,
+    description: project.description,
+    url: canonical,
+    about: project.category,
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  },
+};
+---
+
+<MainLayout
+  title={`${project.title} Case Study`}
+  description={project.description}
+  seo={{
+    canonical,
+    openGraph: { title: project.title, description: project.description, url: canonical, type: 'article' },
+    twitter: { title: project.title, description: project.description },
+    jsonLd: [breadcrumbJsonLd, caseStudyJsonLd],
+  }}
+>
+  <article aria-labelledby="case-heading">
+    <header class="red pb-14 pt-16 md:pt-20">
+      <div class="container-ds">
+        <p class="text-label">
+          {project.category}{domain && <> &nbsp;·&nbsp; {domain}</>}
+        </p>
+        <h1 id="case-heading" class="text-display mt-6">{project.title}</h1>
+        <p class="mt-8 max-w-3xl text-[19px] leading-[1.55]">{project.description}</p>
+      </div>
+    </header>
+
+    <dl class="grid grid-cols-2 gap-px bg-white/10 lg:grid-cols-4">
+      {
+        caseStudy.meta.map((item) => (
+          <div class="ink flex flex-col-reverse px-5 py-5 md:px-7">
+            <dd class="font-display text-base font-extrabold md:text-lg">{item.value}</dd>
+            <dt class="mb-1 font-mono text-[9px] uppercase tracking-[0.3em] text-white/60">{item.label}</dt>
+          </div>
+        ))
+      }
+    </dl>
+
+    <section class="red py-10 md:py-12" aria-label={`${project.title} screenshots`}>
+      <div class="container-ds grid gap-4 md:grid-cols-2">
+        <ProjectMedia
+          class="md:col-span-2"
+          loomId={project.loomId}
+          image={project.image}
+          alt={project.imageAlt}
+          caption="hero screenshot — 1440×810"
+        />
+        {
+          caseStudy.gallery.map((shot) => (
+            <ProjectMedia
+              image={shot.image}
+              alt={`${project.title} — ${shot.caption}`}
+              caption={`screenshot — ${shot.caption}`}
+            />
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="paper" aria-label="Highlights">
+      <dl class="grid gap-px bg-ink/10 md:grid-cols-3">
+        {
+          caseStudy.stats.map((stat) => (
+            <div class="paper flex flex-col-reverse px-7 py-10 md:px-11">
+              <dt class="mt-2 text-sm text-stone">{stat.label}</dt>
+              <dd class="text-stat text-red">{stat.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="red py-14" aria-labelledby="built-heading">
+      <div class="container-ds grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div>
+          <h2 id="built-heading" class="text-h2">What we built</h2>
+          <ul class="mt-6 border-t border-white/20">
+            {
+              project.outcomes.map((outcome, i) => (
+                <li class="flex gap-6 border-b border-white/20 py-4 text-[16px]">
+                  <span class="font-mono text-xs text-white/70">{String(i + 1).padStart(2, '0')}</span>
+                  {outcome.label}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <p class="text-label">Technology stack</p>
+          <p class="mt-4 font-mono text-xs leading-[2]">{project.technologies.join(' · ')}</p>
+          {
+            domain && (
+              <Button href={project.href} external class="mt-8">
+                Visit {domain} ↗
+              </Button>
+            )
+          }
+        </div>
+      </div>
+    </section>
+
+    <nav class="ink" aria-label="Case studies">
+      <div class="container-ds flex flex-wrap items-center justify-between gap-6 py-8">
+        <a href={`/work/${next.id}/`} class="group">
+          <span class="text-label text-white/60">Next project</span>
+          <span class="text-h3 mt-1 block group-hover:underline">{next.title} →</span>
+        </a>
+        <Button href="/work/" variant="outline">All case studies</Button>
+      </div>
+    </nav>
+  </article>
+</MainLayout>

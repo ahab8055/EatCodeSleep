@@ -1,0 +1,64 @@
+---
+import SectionIntro from '@/components/site/SectionIntro.astro';
+import ProjectMedia from '@/components/work/ProjectMedia.astro';
+import { featuredProjects } from '@/data/projects';
+
+const [lead, ...rest] = featuredProjects;
+const domain = (href: string) => (href.startsWith('http') ? new URL(href).hostname.replace(/^www\./, '') : '');
+---
+
+<section class="red py-20 md:py-24" aria-labelledby="featured-heading">
+  <SectionIntro
+    id="featured-heading"
+    label="Featured work"
+    lines={['Products built', 'for real impact.']}
+    description="Every project is designed around performance, scalability, usability, and measurable business results."
+  />
+
+  {
+    lead && (
+      <div class="container-ds mt-10 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <a href={`/work/${lead.id}/`} class="paper group flex flex-col">
+          <ProjectMedia
+            loomId={lead.loomId}
+            image={lead.image}
+            alt={lead.imageAlt}
+            caption={`product shot — ${lead.title}`}
+          />
+          <div class="flex flex-1 flex-col p-7">
+            <div class="flex items-baseline justify-between gap-4">
+              <p class="text-label text-red">{lead.category}</p>
+              <p class="font-mono text-[10px] text-stone">{domain(lead.href)}</p>
+            </div>
+            <h3 class="text-h3 mt-3 group-hover:underline">{lead.title}</h3>
+            <p class="mt-3 max-w-lg text-[15px] leading-[1.6] text-stone">{lead.description}</p>
+            <dl class="mt-auto grid grid-cols-3 gap-4 border-t border-ink/10 pt-5">
+              {lead.caseStudy?.stats.map((stat) => (
+                <div class="flex flex-col-reverse">
+                  <dt class="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-stone">{stat.label}</dt>
+                  <dd class="font-display text-lg font-extrabold">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </a>
+
+        <div class="grid gap-4">
+          {rest.map((project, i) => (
+            <a href={`/work/${project.id}/`} class:list={['group flex flex-col p-7', i === 0 ? 'ink' : 'paper']}>
+              <div class="flex items-baseline justify-between gap-4">
+                <p class:list={['text-label', i === 0 ? 'text-red-soft' : 'text-red']}>{project.category}</p>
+                <p class="font-mono text-[10px] opacity-60">{domain(project.href)}</p>
+              </div>
+              <h3 class="text-h3 mt-3 group-hover:underline">{project.title}</h3>
+              <p class="mt-3 text-[15px] leading-[1.6] text-[color:var(--color-muted)]">{project.description}</p>
+              <p class="mt-auto pt-8 font-mono text-[10px] text-[color:var(--color-muted)]">
+                {project.technologies.slice(0, 4).join(' · ')}
+              </p>
+            </a>
+          ))}
+        </div>
+      </div>
+    )
+  }
+</section>

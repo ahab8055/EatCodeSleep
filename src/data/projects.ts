@@ -1,14 +1,6 @@
-import type {
-  CaseStudyStep,
-  ProjectFilterItem,
-  TechGroup,
-  WorkCtaContent,
-  WorkHeroContent,
-  WorkProject,
-} from '@/types/projects';
+import type { WorkProject } from '@/types/projects';
 import { SITE } from '@/lib/constants';
 import { buildCanonicalUrl } from '@/utils/seo';
-import { siteConfig } from '@/data/site';
 
 export const workPageSeo = {
   title: 'Software Development Projects & AI Case Studies',
@@ -23,62 +15,6 @@ export const workPageSeo = {
     'EatCodeSleep',
   ],
 } as const;
-
-export const workPageJsonLd = {
-  type: 'CollectionPage',
-  data: {
-    name: 'EatCodeSleep Software Development Projects & AI Case Studies',
-    description: workPageSeo.description,
-    url: workPageSeo.canonical,
-    isPartOf: {
-      '@type': 'WebSite',
-      name: SITE.name,
-      url: SITE.url,
-    },
-    about: {
-      '@type': 'ItemList',
-      name: 'Case study portfolio',
-      itemListElement: [
-        {
-          '@type': 'CreativeWork',
-          position: 1,
-          name: 'Stax Fun',
-          description:
-            'AI edtech platform: visual game editor + copilot so learners ship shareable projects faster.',
-        },
-        {
-          '@type': 'CreativeWork',
-          position: 2,
-          name: 'Qreates',
-          description:
-            'Commerce brands cut photoshoot turnaround with studio-quality AI product imagery ready for channels.',
-        },
-        {
-          '@type': 'CreativeWork',
-          position: 3,
-          name: 'Croptalk',
-          description:
-            'AgriTech AI chat with crop context, history, and subscription trial—guidance that persists across sessions.',
-        },
-        {
-          '@type': 'CreativeWork',
-          position: 4,
-          name: 'Gradcut',
-          description:
-            'Kubernetes + FFmpeg pipelines that cut live ceremonies into per-student clips automatically.',
-        },
-      ],
-    },
-  },
-};
-
-export const workHero: WorkHeroContent = {
-  headingLines: ['Building digital products', 'that solve real problems.'],
-  description:
-    'Explore software platforms, AI solutions, mobile applications, and automation systems built by EatCodeSleep.',
-  primaryCta: { label: 'View Projects', href: '#featured-projects' },
-  secondaryCta: { label: 'Start Your Project', href: '/contact/' },
-};
 
 export const projects: WorkProject[] = [
   {
@@ -97,12 +33,28 @@ export const projects: WorkProject[] = [
     visual: 'ai-workflow',
     featured: true,
     href: 'https://stax.fun/',
-    imageAlt: 'Stylized mockup of the Stax Fun visual game editor with AI-assisted block programming',
+    loomId: '7103c6bc267e4044b771de6eb428be35',
+    imageAlt:
+      'Stylized mockup of the Stax Fun visual game editor with AI-assisted block programming',
+    caseStudy: {
+      meta: [
+        { label: 'Category', value: 'AI EdTech' },
+        { label: 'Stack', value: 'React · Flask · AWS' },
+        { label: 'Data', value: 'PostgreSQL' },
+        { label: 'Payments', value: 'Stripe' },
+      ],
+      stats: [
+        { value: 'AI', label: 'Copilot-assisted creation' },
+        { value: 'Blocks', label: 'Visual game editor' },
+        { value: 'Share', label: 'Community remix publishing' },
+      ],
+      gallery: [{ caption: 'copilot panel' }, { caption: 'community publishing' }],
+    },
   },
   {
     id: 'qreates',
     title: 'Qreates',
-    category: 'AI Product Photography',
+    category: 'AI Commerce',
     description:
       'Commerce brands cut photoshoot turnaround with studio-quality AI product imagery ready for channels.',
     technologies: ['Next.js', 'Clerk', 'PostgreSQL', 'Amazon SST', 'Drizzle ORM'],
@@ -115,7 +67,22 @@ export const projects: WorkProject[] = [
     visual: 'ai-workflow',
     featured: true,
     href: 'https://qreates.com/',
+    loomId: '057b29952f804c42a433913361826cca',
     imageAlt: 'Stylized mockup of Qreates generating AI studio product photography',
+    caseStudy: {
+      meta: [
+        { label: 'Category', value: 'AI Commerce' },
+        { label: 'Stack', value: 'Next.js · SST · AWS' },
+        { label: 'Data', value: 'PostgreSQL · Drizzle' },
+        { label: 'Auth', value: 'Clerk' },
+      ],
+      stats: [
+        { value: 'Faster', label: 'Product shoot turnaround' },
+        { value: 'AI', label: 'Studio-style generation' },
+        { value: 'ROI', label: 'Channel-ready assets' },
+      ],
+      gallery: [{ caption: 'reference styling' }, { caption: 'upscale & download' }],
+    },
   },
   {
     id: 'croptalk',
@@ -133,7 +100,22 @@ export const projects: WorkProject[] = [
     visual: 'ai-workflow',
     featured: true,
     href: 'https://croptalk.ai/',
+    loomId: '456799cfe0bf44ecb9388a46ed950ad0',
     imageAlt: 'Stylized mockup of Croptalk AI crop advisory chat interface',
+    caseStudy: {
+      meta: [
+        { label: 'Category', value: 'AI Agriculture' },
+        { label: 'Stack', value: 'Next.js · FastAPI · LangChain' },
+        { label: 'Data', value: 'DynamoDB' },
+        { label: 'Payments', value: 'Stripe' },
+      ],
+      stats: [
+        { value: 'Chat', label: 'Crop-focused AI guidance' },
+        { value: 'History', label: 'Saved conversations' },
+        { value: 'Trial', label: 'Stripe subscription access' },
+      ],
+      gallery: [{ caption: 'crop chat' }, { caption: 'conversation history' }],
+    },
   },
   {
     id: 'gradcut',
@@ -141,7 +123,16 @@ export const projects: WorkProject[] = [
     category: 'Live Streaming',
     description:
       'Kubernetes + FFmpeg pipelines that cut live ceremonies into per-student clips automatically.',
-    technologies: ['Python', 'React', 'Next.js', 'Kubernetes', 'Docker', 'FFmpeg', 'PostgreSQL', 'Cognito'],
+    technologies: [
+      'Python',
+      'React',
+      'Next.js',
+      'Kubernetes',
+      'Docker',
+      'FFmpeg',
+      'PostgreSQL',
+      'Cognito',
+    ],
     outcomes: [
       { label: 'Live graduation stream cutting' },
       { label: 'Kubernetes microservices architecture' },
@@ -169,6 +160,7 @@ export const projects: WorkProject[] = [
     visual: 'healthcare',
     featured: false,
     href: 'https://msmedi-v1.mssalepoint.com/',
+    loomId: '0dc44c9490144bf0b772229b66438c9d',
     imageAlt: 'Stylized mockup of MS Medi pharmacy POS dashboard and inventory panels',
   },
   {
@@ -187,6 +179,7 @@ export const projects: WorkProject[] = [
     visual: 'analytics',
     featured: false,
     href: 'https://sysmon.sullymac.com/login',
+    loomId: '2d1fdfa56b90449193d6f3d2006cd356',
     imageAlt: 'Stylized mockup of SullyMac SysMon configuration and monitoring console',
   },
   {
@@ -205,6 +198,7 @@ export const projects: WorkProject[] = [
     visual: 'analytics',
     featured: false,
     href: 'https://moms.secureresi.com/',
+    loomId: '77188a4b80a84f3496ee759fc95db43b',
     imageAlt: 'Stylized mockup of MOMS security operations monitoring dashboard',
   },
   {
@@ -223,6 +217,7 @@ export const projects: WorkProject[] = [
     visual: 'analytics',
     featured: false,
     href: '/contact/?project=happy-hour-hound',
+    loomId: '62cd179d7671436b8cbc05aaa2bfe7c8',
     imageAlt: 'Stylized mockup of Happy Hour Hound map and offer discovery interface',
   },
   {
@@ -248,7 +243,17 @@ export const projects: WorkProject[] = [
     category: 'Live Streaming',
     description:
       'A live streaming and clip-cutting platform on AWS that adds AI transcription for live and edited graduation videos.',
-    technologies: ['React', 'TypeScript', 'Auth0', 'AWS IVS', 'ECS', 'S3', 'Lambda', 'SQS', 'Pulumi'],
+    technologies: [
+      'React',
+      'TypeScript',
+      'Auth0',
+      'AWS IVS',
+      'ECS',
+      'S3',
+      'Lambda',
+      'SQS',
+      'Pulumi',
+    ],
     outcomes: [
       { label: 'AWS-native live stream processing' },
       { label: 'AI transcription for live and cut clips' },
@@ -455,7 +460,7 @@ export const projects: WorkProject[] = [
     title: 'Chughtai Labs',
     category: 'Healthcare Mobile',
     description:
-      'Pakistan\'s largest diagnostic lab network app with real-time lab reports and home sampling across 350+ centers.',
+      "Pakistan's largest diagnostic lab network app with real-time lab reports and home sampling across 350+ centers.",
     technologies: ['React Native', 'iOS', 'Android'],
     outcomes: [
       { label: 'Nationwide diagnostics network support' },
@@ -558,10 +563,7 @@ export const projects: WorkProject[] = [
     description:
       'A US community social and events booking app for discovering gatherings and managing event attendance.',
     technologies: ['React Native', 'iOS'],
-    outcomes: [
-      { label: 'Community gathering discovery' },
-      { label: 'Event booking flows' },
-    ],
+    outcomes: [{ label: 'Community gathering discovery' }, { label: 'Event booking flows' }],
     filters: ['mobile', 'saas'],
     visual: 'mobile-learning',
     featured: false,
@@ -725,91 +727,32 @@ export const projects: WorkProject[] = [
   },
 ];
 
-export const featuredProjects = projects.filter((project) => project.featured);
+export const featuredProjects = projects.filter((p) => p.featured && p.caseStudy);
+export const caseStudyProjects = projects.filter((p) => p.caseStudy);
 
-export const projectFilters: ProjectFilterItem[] = [
-  { id: 'all', label: 'All' },
-  { id: 'ai', label: 'AI' },
-  { id: 'web-apps', label: 'Web Apps' },
-  { id: 'mobile', label: 'Mobile' },
-  { id: 'automation', label: 'Automation' },
-  { id: 'saas', label: 'SaaS' },
-  { id: 'enterprise', label: 'Enterprise' },
-];
-
-export const caseStudySteps: CaseStudyStep[] = [
-  {
-    id: 'challenge',
-    title: 'Challenge',
-    description: 'We define the business problem, constraints, and success metrics.',
+export const workPageJsonLd = {
+  type: 'CollectionPage',
+  data: {
+    name: 'EatCodeSleep Software Development Projects & AI Case Studies',
+    description: workPageSeo.description,
+    url: workPageSeo.canonical,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: SITE.url,
+    },
+    about: {
+      '@type': 'ItemList',
+      name: 'Case study portfolio',
+      itemListElement: projects
+        .filter((project) => project.caseStudy)
+        .map((project, index) => ({
+          '@type': 'CreativeWork',
+          position: index + 1,
+          name: project.title,
+          description: project.description,
+          url: buildCanonicalUrl(`/work/${project.id}`),
+        })),
+    },
   },
-  {
-    id: 'solution',
-    title: 'Solution',
-    description: 'We design an architecture and product approach tailored to the outcome.',
-  },
-  {
-    id: 'technology',
-    title: 'Technology',
-    description: 'We select a stack that balances speed, reliability, and long-term maintainability.',
-  },
-  {
-    id: 'impact',
-    title: 'Impact',
-    description: 'We measure results in efficiency, scalability, and business value delivered.',
-  },
-];
-
-export const workTechGroups: TechGroup[] = [
-  {
-    id: 'frontend',
-    title: 'Frontend',
-    items: ['React', 'Next.js', 'Astro', 'TypeScript', 'Tailwind CSS'],
-  },
-  {
-    id: 'backend',
-    title: 'Backend',
-    items: ['Node.js', 'NestJS', 'Python', 'FastAPI'],
-  },
-  {
-    id: 'ai',
-    title: 'AI',
-    items: ['OpenAI', 'Claude', 'LangChain', 'Vector DBs'],
-  },
-  {
-    id: 'cloud',
-    title: 'Cloud',
-    items: ['AWS', 'Docker', 'Kubernetes', 'GitHub Actions'],
-  },
-  {
-    id: 'database',
-    title: 'Database',
-    items: ['PostgreSQL', 'Redis', 'Firebase', 'Supabase'],
-  },
-  {
-    id: 'automation',
-    title: 'Automation',
-    items: ['n8n', 'Zapier', 'Make', 'Webhooks'],
-  },
-];
-
-export const workTechMarquee = [
-  'React',
-  'Node.js',
-  'OpenAI',
-  'PostgreSQL',
-  'AWS',
-  'React Native',
-  'Python',
-  'Docker',
-  'Next.js',
-  'Firebase',
-] as const;
-
-export const workCta: WorkCtaContent = {
-  headingLines: ['Have a project like this?', "Let's build it together."],
-  description:
-    'Share your goals and we will recommend the right product approach, architecture, and delivery plan.',
-  primaryCta: { label: 'Discuss Your Project', href: '/contact/' },
-  secondaryCta: { label: 'Book a Call', href: siteConfig.bookingUrl },
 };

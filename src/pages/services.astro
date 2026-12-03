@@ -1,10 +1,12 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
-import ServicesHero from '@/components/services/ServicesHero.astro';
-import ServiceNav from '@/components/services/ServiceNav.astro';
-import ServiceDetailSections from '@/components/services/ServiceDetailSections.astro';
-import DeliveryModels from '@/components/services/DeliveryModels.astro';
+import SectionIntro from '@/components/site/SectionIntro.astro';
+import ServiceRows from '@/components/site/ServiceRows.astro';
+import CtaPaper from '@/components/site/CtaPaper.astro';
+import { servicesSection } from '@/data/services';
+import { engineeringPrinciples as principles } from '@/data/technologies';
 import { servicesPageJsonLd, servicesPageSeo } from '@/data/services-page';
+
 ---
 
 <MainLayout
@@ -24,63 +26,31 @@ import { servicesPageJsonLd, servicesPageSeo } from '@/data/services-page';
     jsonLd: servicesPageJsonLd,
   }}
 >
-  <ServicesHero />
-  <ServiceNav />
-  <ServiceDetailSections />
-  <DeliveryModels />
+  <section class="red pt-16 md:pt-24" aria-labelledby="services-heading">
+    <SectionIntro
+      as="h1"
+      id="services-heading"
+      label={servicesSection.label}
+      lines={['Engineering', 'solutions', 'that', 'drive', 'growth.']}
+      description={servicesSection.description}
+    />
+    <div class="mt-14">
+      <ServiceRows anchors />
+    </div>
+  </section>
+
+  <section class="paper" aria-label="Engineering principles">
+    <ul class="grid gap-px bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        principles.map((p) => (
+          <li class="paper px-7 py-9">
+            <h2 class="text-h5 font-display">{p.title}</h2>
+            <p class="mt-3 text-sm leading-relaxed text-stone">{p.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <CtaPaper />
 </MainLayout>
-
-<script>
-  import {
-    initServiceNav,
-    playServiceSection,
-    playServicesHero,
-    playServicesReveal,
-    startServicesAmbient,
-  } from '@/lib/services-page-animations';
-
-  function initServicesPage(): void {
-    const main = document.querySelector('main');
-    if (!main) return;
-
-    const hero = document.querySelector<HTMLElement>('[data-services-hero]');
-    if (hero) playServicesHero(hero);
-
-    const nav = document.querySelector<HTMLElement>('[data-service-nav]');
-    if (nav) initServiceNav(nav);
-
-    const details = document.querySelector<HTMLElement>('[data-service-detail-sections]');
-    if (details) {
-      playServicesReveal(
-        details,
-        '[data-section-heading]',
-        'detailsHeaderAnimated',
-        '[data-section-heading]',
-      );
-      details
-        .querySelectorAll<HTMLElement>('[data-service-section]')
-        .forEach((section) => playServiceSection(section));
-    }
-
-    const delivery = document.querySelector<HTMLElement>('[data-delivery-models]');
-    if (delivery) {
-      playServicesReveal(
-        delivery,
-        '[data-section-line], [data-section-label], [data-section-description]',
-        'deliveryHeaderAnimated',
-        '[data-section-heading]',
-      );
-      playServicesReveal(
-        delivery,
-        '[data-delivery-card]',
-        'deliveryCardsAnimated',
-        '[data-delivery-grid]',
-      );
-    }
-
-    startServicesAmbient(main);
-  }
-
-  initServicesPage();
-  document.addEventListener('astro:page-load', initServicesPage);
-</script>

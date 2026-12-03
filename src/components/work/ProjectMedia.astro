@@ -1,0 +1,36 @@
+---
+/** Loom embed → screenshot → dashed placeholder, in that order of preference. */
+import { cn } from '@/lib/cn';
+
+export interface Props {
+  loomId?: string;
+  image?: string;
+  alt: string;
+  /** Placeholder text until real media exists */
+  caption: string;
+  class?: string;
+}
+
+const { loomId, image, alt, caption, class: className } = Astro.props;
+---
+
+<div class={cn('relative aspect-video w-full overflow-hidden', className)}>
+  {
+    loomId ? (
+      <iframe
+        src={`https://www.loom.com/embed/${loomId}?hide_owner=true&hide_share=true&hide_title=true`}
+        title={alt}
+        loading="lazy"
+        allow="fullscreen"
+        allowfullscreen
+        class="absolute inset-0 size-full border-0"
+      />
+    ) : image ? (
+      <img src={image} alt={alt} loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" />
+    ) : (
+      <div class="placeholder-box absolute inset-0" role="img" aria-label={alt}>
+        {caption}
+      </div>
+    )
+  }
+</div>

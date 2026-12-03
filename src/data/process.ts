@@ -1,4 +1,4 @@
-import type { ProcessHighlight, ProcessStat, ProcessStep } from '@/types/process';
+import type { ProcessStep } from '@/types/process';
 
 export const processSection = {
   label: 'Our Process',
@@ -47,43 +47,5 @@ export const processSteps: ProcessStep[] = [
     description:
       'After launch we continue improving your product with analytics, monitoring, feature enhancements, AI improvements, and ongoing support.',
     icon: 'trending-up',
-  },
-];
-
-export const processHighlight: ProcessHighlight = {
-  title: 'Why our process works',
-  points: [
-    'Clear communication',
-    'Agile delivery',
-    'Scalable architecture',
-    'Long-term partnership',
-  ],
-};
-
-export const processStats: ProcessStat[] = [
-  {
-    id: 'projects-delivered',
-    label: 'Projects Delivered',
-    value: 50,
-    suffix: '+',
-  },
-  {
-    id: 'client-satisfaction',
-    label: 'Client Satisfaction',
-    value: 98,
-    suffix: '%',
-  },
-  {
-    id: 'average-response-time',
-    label: 'Average Response Time',
-    value: 24,
-    prefix: '<',
-    suffix: ' Hours',
-  },
-  {
-    id: 'long-term-partnerships',
-    label: 'Long-Term Partnerships',
-    value: 85,
-    suffix: '%',
   },
 ];

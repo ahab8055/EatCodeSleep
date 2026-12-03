@@ -1,0 +1,68 @@
+---
+import Button from '@/components/ui/Button.astro';
+import { heroContent, heroStats } from '@/data/hero';
+import { technologyMarqueeItems } from '@/data/technologies';
+
+const [line1, line2, line3] = heroContent.headingLines;
+// "Powered by AI." → highlight the last word on an ink block, as in the design
+const line2Words = line2.split(' ');
+const highlight = line2Words.pop();
+---
+
+<section class="red" aria-labelledby="hero-heading">
+  <div class="container-ds pb-14 pt-16 md:pb-14 md:pt-24">
+    <p class="text-label flex items-center gap-3 text-white">
+      <span class="h-px w-9 bg-white/70" aria-hidden="true"></span>
+      {heroContent.badge}
+    </p>
+
+    <h1 id="hero-heading" class="text-display mt-6 text-white">
+      <span class="block">{line1}</span>
+      <span class="block">
+        {line2Words.join(' ')}
+        <span class="inline-block bg-ink px-[0.12em]">{highlight}</span>
+      </span>
+      <span class="block text-ink">{line3}</span>
+    </h1>
+
+    <div class="mt-12 flex flex-col gap-8 md:mt-14 lg:flex-row lg:items-end lg:justify-between">
+      <p class="max-w-xl text-[17px] leading-[1.7] text-white">{heroContent.subheading}</p>
+      <div class="flex flex-wrap gap-3">
+        <Button href={heroContent.primaryCta.href}>{heroContent.primaryCta.label}</Button>
+        <Button href={heroContent.secondaryCta.href} variant="ink">{heroContent.secondaryCta.label}</Button>
+      </div>
+    </div>
+  </div>
+
+  <dl class="grid grid-cols-2 gap-px border-t border-white/20 bg-white/20 lg:grid-cols-4">
+    {
+      heroStats.map((stat, i) => (
+        <div class:list={['flex flex-col-reverse gap-2 px-5 py-7 md:px-9 md:py-8', i === 2 ? 'ink' : 'red']}>
+          <dt class="font-mono text-[9px] uppercase tracking-[0.3em] text-white/80">{stat.label}</dt>
+          <dd class="text-stat text-white">{stat.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <div class="ink overflow-hidden py-4" aria-label="Technologies we use">
+    <div class="marquee-track">
+      {
+        [0, 1].map((copy) => (
+          <ul class="flex shrink-0 gap-12 pr-12" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {technologyMarqueeItems.map((tech, i) => (
+              <li
+                class:list={[
+                  'font-mono text-[11px] uppercase tracking-[0.25em]',
+                  i % 4 === 0 ? 'text-white' : 'text-white/55',
+                ]}
+              >
+                {tech}
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>

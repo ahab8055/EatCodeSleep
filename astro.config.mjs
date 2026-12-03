@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap, { ChangeFreqEnum } from '@astrojs/sitemap';
-import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
@@ -51,7 +50,6 @@ export default defineConfig({
         return item;
       },
     }),
-    react(),
   ],
   build: {
     inlineStylesheets: 'auto',
@@ -61,21 +59,6 @@ export default defineConfig({
     server: {
       // Allow ngrok (and similar) tunnels during local development
       allowedHosts: ['.ngrok-free.app', '.ngrok.app'],
-    },
-    build: {
-      // three.js vendor chunk is ~870 kB minified by design; isolated + lazy-loaded via client:visible.
-      chunkSizeWarningLimit: 1000,
-      rolldownOptions: {
-        output: {
-          codeSplitting: {
-            groups: [
-              { name: 'three', test: /node_modules[\\/](three|@react-three)[\\/]/ },
-              { name: 'motion', test: /node_modules[\\/](gsap|lenis)[\\/]/ },
-              { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
-            ],
-          },
-        },
-      },
     },
   },
 });

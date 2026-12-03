@@ -74,7 +74,7 @@ export const footerNavColumns: FooterNavColumn[] = [
     title: 'Company',
     links: [
       { label: 'About', href: '/about/' },
-      { label: 'Our Process', href: '/#process' },
+      { label: 'Our Process', href: '/about/#process' },
       { label: 'Case Studies', href: '/work/' },
       { label: 'Blog', href: '/blog/' },
       { label: 'Contact', href: '/contact/' },
@@ -84,9 +84,8 @@ export const footerNavColumns: FooterNavColumn[] = [
     id: 'resources',
     title: 'Resources',
     links: [
-      { label: 'Technology Stack', href: '/#technologies' },
+      { label: 'Technology Stack', href: '/services/' },
       { label: 'Insights', href: '/blog/' },
-      { label: 'FAQ', href: '/#faq' },
       { label: 'Privacy Policy', href: '/privacy/' },
       { label: 'Terms', href: '/terms/' },
     ],

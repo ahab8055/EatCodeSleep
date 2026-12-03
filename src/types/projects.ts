@@ -1,17 +1,7 @@
 export type ProjectCategoryFilter =
-  | 'all'
-  | 'ai'
-  | 'web-apps'
-  | 'mobile'
-  | 'automation'
-  | 'saas'
-  | 'enterprise';
+  'all' | 'ai' | 'web-apps' | 'mobile' | 'automation' | 'saas' | 'enterprise';
 
-export type ProjectVisualVariant =
-  | 'ai-workflow'
-  | 'healthcare'
-  | 'mobile-learning'
-  | 'analytics';
+export type ProjectVisualVariant = 'ai-workflow' | 'healthcare' | 'mobile-learning' | 'analytics';
 
 export interface ProjectOutcome {
   label: string;
@@ -29,35 +19,21 @@ export interface WorkProject {
   featured: boolean;
   href: string;
   imageAlt: string;
+  /** Loom share id (the part after loom.com/share/). Takes precedence over `image`. */
+  loomId?: string;
+  /** Screenshot path under /public, e.g. /work/stax-fun.png */
+  image?: string;
+  caseStudy?: CaseStudy;
 }
 
-export interface ProjectFilterItem {
-  id: ProjectCategoryFilter;
+export interface CaseStudyStat {
+  value: string;
   label: string;
 }
 
-export interface TechGroup {
-  id: string;
-  title: string;
-  items: string[];
-}
-
-export interface CaseStudyStep {
-  id: string;
-  title: string;
-  description: string;
-}
-
-export interface WorkHeroContent {
-  headingLines: readonly string[];
-  description: string;
-  primaryCta: { label: string; href: string };
-  secondaryCta: { label: string; href: string };
-}
-
-export interface WorkCtaContent {
-  headingLines: readonly string[];
-  description: string;
-  primaryCta: { label: string; href: string };
-  secondaryCta: { label: string; href: string };
+export interface CaseStudy {
+  meta: { label: string; value: string }[];
+  stats: CaseStudyStat[];
+  /** Secondary screenshots (captions double as placeholder text until images exist) */
+  gallery: { caption: string; image?: string }[];
 }

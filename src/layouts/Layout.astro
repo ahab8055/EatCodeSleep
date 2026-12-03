@@ -1,9 +1,6 @@
 ---
 import '@/styles/global.css';
-import { ClientRouter, fade } from 'astro:transitions';
 import SEO from '@/components/common/SEO.astro';
-import ClientScripts from '@/components/common/ClientScripts.astro';
-import AtmosphericFX from '@/components/fx/AtmosphericFX.astro';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import { siteConfig } from '@/data/site';
@@ -30,7 +27,6 @@ const seoProps: SeoProps = {
   canonical: seo.canonical ?? buildCanonicalUrl(Astro.url.pathname),
 };
 
-const mainFade = fade({ duration: '0.28s' });
 const gaMeasurementId = SITE.gaMeasurementId;
 ---
 
@@ -40,7 +36,7 @@ const gaMeasurementId = SITE.gaMeasurementId;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#050816" />
+    <meta name="theme-color" content="#DB0000" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -57,57 +53,45 @@ const gaMeasurementId = SITE.gaMeasurementId;
     />
     <link
       rel="preload"
-      href="/fonts/space-grotesk-latin-wght-normal.woff2"
+      href="/fonts/archivo-latin-standard-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <SEO {...seoProps} />
-    {/* GA4 gtag — EAT-170. send_page_view:false so ClientRouter navigations do not double-count. */}
+    {/* GA4 gtag — EAT-170. Full page loads, so default page_view tracking applies. */}
     <script
+      is:inline
       async
       src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
     ></script>
     <script is:inline define:vars={{ gaId: gaMeasurementId }}>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
+        // gtag requires the Arguments object, not an array
+        // eslint-disable-next-line prefer-rest-params
         dataLayer.push(arguments);
       }
       window.gtag = gtag;
       gtag('js', new Date());
-      // Manual page_view: ClientRouter fires astro:page-load on first load + navigations
-      gtag('config', gaId, { send_page_view: false });
-
-      document.addEventListener('astro:page-load', () => {
-        gtag('event', 'page_view', {
-          page_title: document.title,
-          page_location: location.href,
-          page_path: location.pathname + location.search,
-        });
-      });
+      gtag('config', gaId);
     </script>
-    <ClientRouter fallback="animate" />
   </head>
-  <body class="relative bg-background text-foreground font-body antialiased">
-    <AtmosphericFX />
+  <body class="red font-body antialiased">
 
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[var(--radius-ds)] focus:bg-primary focus:px-4 focus:py-2 focus:text-foreground"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
     >
       Skip to content
     </a>
 
-    <div class="relative z-10">
-      <Header />
+    <Header />
 
-      <main id="main-content" transition:animate={mainFade}>
-        <slot />
-      </main>
+    <main id="main-content">
+      <slot />
+    </main>
 
-      <Footer />
-    </div>
-
-    <ClientScripts />
+    <Footer />
   </body>
 </html>

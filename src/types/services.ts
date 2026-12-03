@@ -1,10 +1,5 @@
 export type ServiceIconName =
-  | 'code-2'
-  | 'smartphone'
-  | 'brain-circuit'
-  | 'bot'
-  | 'workflow'
-  | 'server-cog';
+  'code-2' | 'smartphone' | 'brain-circuit' | 'bot' | 'workflow' | 'server-cog';
 
 export interface Service {
   id: string;

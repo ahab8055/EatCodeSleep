@@ -1,21 +1,12 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
-import Hero from '@/components/sections/hero/Hero.astro';
-import Services from '@/components/sections/services/Services.astro';
-import Process from '@/components/sections/process/Process.astro';
-import FeaturedWork from '@/components/sections/work/FeaturedWork.astro';
-import Technologies from '@/components/sections/technologies/Technologies.astro';
-import WhyChooseUs from '@/components/sections/why/WhyChooseUs.astro';
-import Testimonials from '@/components/sections/testimonials/Testimonials.astro';
-import FAQ from '@/components/sections/faq/FAQ.astro';
-import FinalCTA from '@/components/sections/cta/FinalCTA.astro';
-import { faqs } from '@/data/faqs';
-import {
-  buildCanonicalUrl,
-  faqPageJsonLd,
-  organizationJsonLd,
-  websiteJsonLd,
-} from '@/utils/seo';
+import HomeHero from '@/components/home/HomeHero.astro';
+import FeaturedWork from '@/components/home/FeaturedWork.astro';
+import SectionIntro from '@/components/site/SectionIntro.astro';
+import ServiceRows from '@/components/site/ServiceRows.astro';
+import CtaInk from '@/components/site/CtaInk.astro';
+import { servicesSection } from '@/data/services';
+import { buildCanonicalUrl, organizationJsonLd, websiteJsonLd } from '@/utils/seo';
 
 const canonical = buildCanonicalUrl('/');
 const homeTitle = 'EatCodeSleep — AI Software Agency for Web, Apps & Automation';
@@ -34,20 +25,29 @@ const homeDescription =
       url: canonical,
       type: 'website',
     },
-    jsonLd: [
-      organizationJsonLd(),
-      websiteJsonLd(),
-      faqPageJsonLd(faqs),
-    ],
+    jsonLd: [organizationJsonLd(), websiteJsonLd()],
   }}
 >
-  <Hero />
-  <Services />
-  <Process />
+  <HomeHero />
+
+  <section class="red pt-20 md:pt-24" aria-labelledby="expertise-heading">
+    <SectionIntro
+      id="expertise-heading"
+      label={servicesSection.label}
+      lines={['Engineering', 'solutions', 'that drive growth.']}
+      description={servicesSection.description}
+    />
+    <div class="mt-12">
+      <ServiceRows maxTags={4} />
+    </div>
+  </section>
+
   <FeaturedWork />
-  <Technologies />
-  <WhyChooseUs />
-  <Testimonials />
-  <FAQ />
-  <FinalCTA />
+
+  <CtaInk
+    label="Ready to build something great?"
+    lines={['Have an idea?', "Let's turn it", 'into reality.']}
+    description="Whether you need a new digital product, AI integration, automation workflow, or a scalable software platform, our team is ready to help you build it."
+    aside
+  />
 </MainLayout>

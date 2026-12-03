@@ -1,108 +1,115 @@
-@layer components {
-  .font-display {
-    font-family: var(--font-display);
-    letter-spacing: -0.03em;
-    font-weight: 600;
-  }
-
+/* Type scale for the red/black Swiss system. */
+@layer utilities {
   .font-body {
     font-family: var(--font-sans);
-    letter-spacing: -0.01em;
   }
 
+  .font-display {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 900;
+  }
+
+  /* Giant uppercase display (hero headlines) */
   .text-display {
     font-family: var(--font-display);
-    font-size: clamp(2.75rem, 6vw, 5rem);
-    line-height: 1.05;
-    letter-spacing: -0.04em;
-    font-weight: 600;
+    font-stretch: 125%;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(2.25rem, 6vw, 5.75rem);
+    line-height: 0.88;
+    letter-spacing: -0.045em;
   }
 
+  /* Section headline (uppercase, smaller) */
   .text-h1 {
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    font-weight: 600;
+    font-stretch: 125%;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(2.125rem, 4.4vw, 4rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
   }
 
   .text-h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.875rem, 3.5vw, 3rem);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    font-weight: 600;
+    font-stretch: 125%;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
   }
 
+  /* Card / row titles (sentence case) */
   .text-h3 {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    font-weight: 600;
+    font-stretch: 112%;
+    font-weight: 800;
+    font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
   }
 
   .text-h4 {
     font-family: var(--font-display);
-    font-size: clamp(1.25rem, 2vw, 1.5rem);
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-    font-weight: 600;
+    font-stretch: 112%;
+    font-weight: 800;
+    font-size: 1.25rem;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
   }
 
-  .text-h5 {
-    font-family: var(--font-display);
-    font-size: 1.125rem;
-    line-height: 1.4;
-    letter-spacing: -0.01em;
-    font-weight: 600;
-  }
-
+  .text-h5,
   .text-h6 {
     font-family: var(--font-display);
-    font-size: 1rem;
+    font-stretch: 100%;
+    font-weight: 800;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+  }
+
+  .text-stat {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  /* Mono uppercase eyebrow labels */
+  .text-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
     line-height: 1.4;
-    letter-spacing: -0.01em;
-    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .text-mono {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
   }
 
   .text-body-lg {
-    font-family: var(--font-sans);
-    font-size: 1.125rem;
-    line-height: 1.7;
-    color: var(--color-muted);
-  }
-
-  .text-body {
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.7;
-    color: var(--color-muted);
-  }
-
-  .text-body-sm {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
+    font-size: clamp(1rem, 1.4vw, 1.1875rem);
     line-height: 1.6;
     color: var(--color-muted);
   }
 
-  .text-label {
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    line-height: 1.4;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 500;
+  .text-body {
+    font-size: 0.9375rem;
+    line-height: 1.6;
     color: var(--color-muted);
   }
 
-  .text-stat {
-    font-family: var(--font-sans);
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    font-weight: 600;
-    color: var(--color-foreground);
+  .text-body-sm {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--color-muted);
   }
 }

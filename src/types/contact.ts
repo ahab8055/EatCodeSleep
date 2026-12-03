@@ -23,24 +23,11 @@ export interface ContactProcessStep {
   description: string;
 }
 
-export interface ContactTrustItem {
-  id: string;
-  title: string;
-  description: string;
-}
-
 export interface ContactHeroContent {
   label: string;
   headingLines: readonly string[];
   description: string;
   availability: string;
-}
-
-export interface ContactCtaContent {
-  heading: string;
-  description: string;
-  primaryCta: { label: string; href: string };
-  secondaryCta: { label: string; href: string };
 }
 
 export interface ContactFormPayload {
