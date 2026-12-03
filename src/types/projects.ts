@@ -36,4 +36,9 @@ export interface CaseStudy {
   stats: CaseStudyStat[];
   /** Secondary screenshots (captions double as placeholder text until images exist) */
   gallery: { caption: string; image?: string }[];
+  /** Optional long-form story; each block renders only when present */
+  overview?: string;
+  problem?: string;
+  contribution?: string[];
+  solution?: string;
 }

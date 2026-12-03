@@ -12,13 +12,16 @@ export type ContactSubmitProvider = (
 
 /**
  * Integration layer for contact submissions.
- * Set PUBLIC_CONTACT_FORM_ENDPOINT to a Formspree / Resend / webhook URL.
+ * Set PUBLIC_CONTACT_FORM_ENDPOINT to override the default PHP mailer.
  */
 export const submitViaEndpoint: ContactSubmitProvider = async (payload) => {
-  const endpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT as string | undefined;
+  // Production posts to the Hostinger PHP mailer (public/api/contact.php); `astro dev` cannot run PHP.
+  const endpoint =
+    (import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT as string | undefined) ??
+    (import.meta.env.DEV ? undefined : '/api/contact.php');
 
   if (!endpoint) {
-    // Local / static fallback until a provider is configured.
+    // Dev-only fallback: logs the lead instead of sending it.
     console.info('[contact-form]', payload);
     await new Promise((resolve) => setTimeout(resolve, 700));
     return {
@@ -39,7 +42,7 @@ export const submitViaEndpoint: ContactSubmitProvider = async (payload) => {
   if (!response.ok) {
     return {
       ok: false,
-      message: 'Something went wrong while sending your message. Please try again.',
+      message: 'Something went wrong while sending your message. Please try again or email contact@eatcodesleep.org.',
     };
   }
 
@@ -66,7 +69,7 @@ export async function submitContactForm(
   } catch {
     return {
       ok: false,
-      message: 'Unable to send your message right now. Please email us directly.',
+      message: 'Unable to send your message right now. Please email us at contact@eatcodesleep.org.',
     };
   }
 }

@@ -65,6 +65,27 @@ const caseStudyJsonLd = {
       </div>
     </header>
 
+    {
+      (caseStudy.overview || caseStudy.problem) && (
+        <section class="paper py-14" aria-label="Overview">
+          <div class="container-ds grid gap-10 md:grid-cols-2">
+            {caseStudy.overview && (
+              <div>
+                <h2 class="text-label text-red">Project overview</h2>
+                <p class="mt-4 text-[17px] leading-[1.65]">{caseStudy.overview}</p>
+              </div>
+            )}
+            {caseStudy.problem && (
+              <div>
+                <h2 class="text-label text-red">The client's problem</h2>
+                <p class="mt-4 text-[17px] leading-[1.65]">{caseStudy.problem}</p>
+              </div>
+            )}
+          </div>
+        </section>
+      )
+    }
+
     <dl class="grid grid-cols-2 gap-px bg-white/10 lg:grid-cols-4">
       {
         caseStudy.meta.map((item) => (
@@ -110,10 +131,35 @@ const caseStudyJsonLd = {
       </dl>
     </section>
 
+    {
+      (caseStudy.contribution || caseStudy.solution) && (
+        <section class="ink py-14" aria-label="Contribution and solution">
+          <div class="container-ds grid gap-10 md:grid-cols-2">
+            {caseStudy.contribution && (
+              <div>
+                <h2 class="text-label text-red-soft">What EatCodeSleep did</h2>
+                <ul class="mt-4 border-t border-white/20">
+                  {caseStudy.contribution.map((item) => (
+                    <li class="border-b border-white/20 py-3 text-[16px]">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {caseStudy.solution && (
+              <div>
+                <h2 class="text-label text-red-soft">The solution</h2>
+                <p class="mt-4 text-[17px] leading-[1.65]">{caseStudy.solution}</p>
+              </div>
+            )}
+          </div>
+        </section>
+      )
+    }
+
     <section class="red py-14" aria-labelledby="built-heading">
       <div class="container-ds grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div>
-          <h2 id="built-heading" class="text-h2">What we built</h2>
+          <h2 id="built-heading" class="text-h2">Outcomes</h2>
           <ul class="mt-6 border-t border-white/20">
             {
               project.outcomes.map((outcome, i) => (
@@ -132,6 +178,13 @@ const caseStudyJsonLd = {
             domain && (
               <Button href={project.href} external class="mt-8">
                 Visit {domain} ↗
+              </Button>
+            )
+          }
+          {
+            !domain && project.loomId && (
+              <Button href={`https://www.loom.com/share/${project.loomId}`} external class="mt-8">
+                Watch the demo on Loom ↗
               </Button>
             )
           }

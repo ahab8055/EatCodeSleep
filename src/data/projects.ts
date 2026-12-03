@@ -20,7 +20,7 @@ export const projects: WorkProject[] = [
   {
     id: 'stax-fun',
     title: 'Stax Fun',
-    category: 'AI EdTech',
+    category: 'Client Work',
     description:
       'AI edtech platform: visual game editor + copilot so learners ship shareable projects faster.',
     technologies: ['React', 'Flask', 'PostgreSQL', 'Nginx', 'Stripe', 'AWS'],
@@ -38,7 +38,7 @@ export const projects: WorkProject[] = [
       'Stylized mockup of the Stax Fun visual game editor with AI-assisted block programming',
     caseStudy: {
       meta: [
-        { label: 'Category', value: 'AI EdTech' },
+        { label: 'Sector', value: 'AI EdTech' },
         { label: 'Stack', value: 'React · Flask · AWS' },
         { label: 'Data', value: 'PostgreSQL' },
         { label: 'Payments', value: 'Stripe' },
@@ -46,15 +46,29 @@ export const projects: WorkProject[] = [
       stats: [
         { value: 'AI', label: 'Copilot-assisted creation' },
         { value: 'Blocks', label: 'Visual game editor' },
-        { value: 'Share', label: 'Community remix publishing' },
+        { value: '100', label: 'Users onboarded during our build' },
       ],
-      gallery: [{ caption: 'copilot panel' }, { caption: 'community publishing' }],
+      // Loom walkthrough covers visuals; add { caption, image } entries here if screenshots arrive
+      gallery: [],
+      overview:
+        'Stax is an AI-driven game creation platform inspired by Scratch. It pairs a visual block-based coding editor with an AI copilot so people of all ages can build interactive games and simulations without traditional programming skills.',
+      problem:
+        'Making a game usually means learning a programming language first, which stops most beginners before they start. Block editors lower that barrier, but users still get stuck on what to build next and why their logic does not work, with no one on hand to help.',
+      contribution: [
+        'Full-stack development: React editor front end and Flask API',
+        'PostgreSQL data model for accounts, projects and assets',
+        'AI copilot integration inside the block editor',
+        'Stripe payments and subscription flow',
+        'Nginx and AWS deployment',
+      ],
+      solution:
+        'Users sign up, open a new project in the visual editor and program characters and behaviours with blocks. The AI copilot suggests blocks, fixes issues and guides improvements as they work. They add characters, sounds and scenes from built-in assets or their own uploads, test and iterate inside the editor, then share finished projects with the community.',
     },
   },
   {
     id: 'qreates',
     title: 'Qreates',
-    category: 'AI Commerce',
+    category: 'Client Work',
     description:
       'Commerce brands cut photoshoot turnaround with studio-quality AI product imagery ready for channels.',
     technologies: ['Next.js', 'Clerk', 'PostgreSQL', 'Amazon SST', 'Drizzle ORM'],
@@ -71,23 +85,38 @@ export const projects: WorkProject[] = [
     imageAlt: 'Stylized mockup of Qreates generating AI studio product photography',
     caseStudy: {
       meta: [
-        { label: 'Category', value: 'AI Commerce' },
+        { label: 'Sector', value: 'AI Commerce' },
         { label: 'Stack', value: 'Next.js · SST · AWS' },
         { label: 'Data', value: 'PostgreSQL · Drizzle' },
         { label: 'Auth', value: 'Clerk' },
       ],
       stats: [
-        { value: 'Faster', label: 'Product shoot turnaround' },
-        { value: 'AI', label: 'Studio-style generation' },
-        { value: 'ROI', label: 'Channel-ready assets' },
+        { value: 'Upload', label: 'One product photo in' },
+        { value: 'AI', label: 'Studio-style scene generation' },
+        { value: 'Upscale', label: 'Channel-ready downloads' },
       ],
-      gallery: [{ caption: 'reference styling' }, { caption: 'upscale & download' }],
+      // Loom walkthrough covers visuals; add { caption, image } entries here if screenshots arrive
+      gallery: [],
+      overview:
+        'Qreates is an AI product photography platform for commerce brands. Brands upload a photo of their product and get studio-style images with new backgrounds and styling, ready for their store, marketplaces and ads, without booking a photoshoot.',
+      problem:
+        'Every new product, colourway or campaign needs fresh imagery, and traditional photoshoots are slow and expensive to book, style and edit. Smaller brands end up with inconsistent product photos across channels, or wait weeks for new ones.',
+      contribution: [
+        'Full-stack development of the Next.js web app',
+        'Upload, reference styling and generation workflow',
+        'AI image generation and upscaling pipeline integration',
+        'PostgreSQL schema and data access with Drizzle ORM',
+        'Clerk authentication and user accounts',
+        'Serverless deployment on AWS with Amazon SST',
+      ],
+      solution:
+        'A user uploads a clear photo of their product, then picks a reference image for the look they want, or uses "Roll the Dice" to generate a fresh background and styling prompt. Qreates generates a studio-quality product image from those inputs, which the user can upscale to a higher resolution and download for their store, marketplaces and marketing.',
     },
   },
   {
     id: 'croptalk',
     title: 'Croptalk',
-    category: 'AI Agriculture',
+    category: 'Client Work',
     description:
       'AgriTech AI chat with crop context, history, and subscription trial—guidance that persists across sessions.',
     technologies: ['Next.js', 'Clerk', 'DynamoDB', 'FastAPI', 'OpenAI', 'LangChain', 'Stripe'],
@@ -99,12 +128,13 @@ export const projects: WorkProject[] = [
     filters: ['ai', 'web-apps', 'saas'],
     visual: 'ai-workflow',
     featured: true,
-    href: 'https://croptalk.ai/',
+    // croptalk.ai has no DNS records (checked 2026-12-03): link the public case study instead
+    href: '/work/croptalk/',
     loomId: '456799cfe0bf44ecb9388a46ed950ad0',
     imageAlt: 'Stylized mockup of Croptalk AI crop advisory chat interface',
     caseStudy: {
       meta: [
-        { label: 'Category', value: 'AI Agriculture' },
+        { label: 'Sector', value: 'AI Agriculture' },
         { label: 'Stack', value: 'Next.js · FastAPI · LangChain' },
         { label: 'Data', value: 'DynamoDB' },
         { label: 'Payments', value: 'Stripe' },
@@ -114,7 +144,23 @@ export const projects: WorkProject[] = [
         { value: 'History', label: 'Saved conversations' },
         { value: 'Trial', label: 'Stripe subscription access' },
       ],
-      gallery: [{ caption: 'crop chat' }, { caption: 'conversation history' }],
+      // Loom walkthrough covers visuals; add { caption, image } entries here if screenshots arrive
+      gallery: [],
+      overview:
+        'Croptalk is an AI chat assistant for farmers and growers. Users ask about their plants and crops and get calculations, information and suggestions based on their crop details, with every conversation saved to pick up later.',
+      problem:
+        'Growers need fast, crop-specific answers, but general-purpose chatbots know nothing about their crops and forget each conversation, while agronomy advice from experts is slow and costly. The product needed focused AI guidance, saved history and a paid model that let people try before subscribing.',
+      contribution: [
+        'Full-stack development of the Next.js chat app',
+        'FastAPI backend for the AI chat service',
+        'LangChain integration with OpenAI models for crop-focused answers',
+        'Chat history storage in DynamoDB',
+        'Feedback on AI replies to improve responses',
+        'Clerk sign-in and Stripe free-trial subscription flow',
+        'Deployment on AWS',
+      ],
+      solution:
+        'Users sign in with Clerk and start a free trial through Stripe to unlock the AI chat. Questions go to a FastAPI service that uses LangChain to query OpenAI models with crop context, and the answers come back as calculations, information and suggestions. Every chat is saved in DynamoDB so users can return to it, and they can rate replies so the team can improve the AI responses.',
     },
   },
   {

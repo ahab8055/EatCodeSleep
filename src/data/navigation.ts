@@ -35,7 +35,7 @@ export interface FooterContent {
 export const footerContent: FooterContent = {
   description:
     'EatCodeSleep builds modern software products, AI-powered solutions, and automation systems that help businesses innovate, scale, and operate efficiently.',
-  email: 'hello@eatcodesleep.com',
+  email: 'contact@eatcodesleep.org',
   location: 'Remote Worldwide',
   newsletter: {
     title: 'Stay updated.',

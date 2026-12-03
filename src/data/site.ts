@@ -32,7 +32,7 @@ export const siteConfig: SiteConfig = {
   url: SITE.url,
   locale: SITE.locale,
   twitterHandle: SITE.twitterHandle,
-  email: 'hello@eatcodesleep.com',
+  email: 'contact@eatcodesleep.org',
   bookingUrl,
   navigation: [
     { label: 'Home', href: '/' },
