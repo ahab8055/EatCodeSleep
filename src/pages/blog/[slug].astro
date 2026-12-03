@@ -118,7 +118,7 @@ const breadcrumbJsonLd = {
         </p>
         <h1 id="post-heading" class="text-h1 mt-6">{post.data.title}</h1>
         <p class="mt-6 max-w-3xl text-[18px] leading-[1.6]">{post.data.description}</p>
-        <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-white/80">
+        <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
           {post.data.author} · <time datetime={post.data.publishDate.toISOString()}>{formatPublishDate(post.data.publishDate)}</time> · {post.data.readingTime}
         </p>
       </div>
@@ -132,12 +132,12 @@ const breadcrumbJsonLd = {
         {
           toc.length > 0 && (
             <nav class="hidden lg:block" aria-label="On this page">
-              <div class="sticky top-8 border-l-2 border-red pl-5">
-                <p class="text-label text-stone">On this page</p>
+              <div class="sticky top-8 border-l-2 border-primary pl-5">
+                <p class="text-label text-muted">On this page</p>
                 <ul class="mt-4 space-y-2.5">
                   {toc.map((h) => (
                     <li>
-                      <a href={`#${h.slug}`} class="text-sm text-stone hover:text-red">{h.text}</a>
+                      <a href={`#${h.slug}`} class="text-sm text-muted hover:text-primary-soft">{h.text}</a>
                     </li>
                   ))}
                 </ul>
@@ -153,12 +153,12 @@ const breadcrumbJsonLd = {
     related.length > 0 && (
       <section class="ink" aria-labelledby="related-heading">
         <div class="container-ds py-14">
-          <h2 id="related-heading" class="text-label text-red-soft">Keep reading</h2>
-          <ul class="mt-6 grid gap-px bg-white/10 md:grid-cols-3">
+          <h2 id="related-heading" class="text-label text-primary-soft">Keep reading</h2>
+          <ul class="mt-6 grid gap-px bg-border md:grid-cols-3">
             {related.map((r) => (
               <li class="ink">
                 <a href={`/blog/${r.id}/`} class="group block py-6 md:px-6">
-                  <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">{r.data.category}</p>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">{r.data.category}</p>
                   <p class="text-h5 mt-2 font-display group-hover:underline">{r.data.title}</p>
                 </a>
               </li>

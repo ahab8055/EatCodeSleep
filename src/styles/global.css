@@ -37,24 +37,34 @@
 
 @import './typography.css';
 
+:root {
+  /* Midnight AI palette */
+  --bg: #0a1020;
+  --card: #121a2e;
+  --border: #1f2a44;
+  --primary: #ff2e2e;
+  --muted: #8b95a8;
+  --text: #e8ecf4;
+  /* #ff2e2e passes AA as small text on --bg/--card, so no lighter variant needed */
+  --primary-soft: var(--primary);
+  /* Text on filled --primary (buttons) */
+  --on-primary: var(--bg);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-muted: var(--muted);
+  --color-text: var(--text);
+  --color-foreground: var(--text);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+}
+
 @theme {
-  /* Brand palette (from EatCodeSleep_Design.pdf) */
-  --color-red: #db0000;
-  --color-red-deep: #7a0000;
-  --color-red-soft: #ff6a6a;
-  --color-red-tint: #e01b1b;
-  --color-ink: #100d0d;
-  --color-paper: #ffffff;
-  --color-stone: #5d584f;
-
-  /* Semantic tokens: flip inside .paper / .ink scopes */
-  --color-background: var(--color-red);
-  --color-foreground: #ffffff;
-  --color-muted: rgb(255 255 255 / 0.78);
-  --color-primary: var(--color-red);
-  --color-secondary: #ffffff;
-  --color-border: rgb(255 255 255 / 0.22);
-
   --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Archivo Variable', 'Archivo Black', Impact, ui-sans-serif, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -83,8 +93,8 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--color-red-deep);
-    color: var(--color-foreground);
+    background-color: var(--bg);
+    color: var(--text);
     font-family: var(--font-sans);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -92,8 +102,8 @@
   }
 
   ::selection {
-    background: var(--color-ink);
-    color: #fff;
+    background: var(--primary);
+    color: var(--text);
   }
 
   :focus-visible {
@@ -136,55 +146,35 @@
     }
   }
 
-  /* Colour scopes: re-point semantic tokens so nested utilities just work */
-  .paper {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
-    --color-foreground: var(--color-ink);
-    --color-muted: var(--color-stone);
-    --color-border: rgb(16 13 13 / 0.12);
-    --color-secondary: var(--color-red);
-  }
-
+  /* Section scopes (legacy names from the red/paper/ink system): .red/.ink = page bg, .paper = card */
+  .red,
   .ink {
-    background-color: var(--color-ink);
-    color: #fff;
-    --color-foreground: #fff;
-    --color-muted: rgb(255 255 255 / 0.68);
-    --color-border: rgb(255 255 255 / 0.14);
-    --color-secondary: var(--color-red-soft);
+    background-color: var(--bg);
+    color: var(--text);
   }
 
-  .red {
-    background-color: var(--color-red);
-    color: #fff;
+  .paper {
+    background-color: var(--card);
+    color: var(--text);
   }
 
   .hairline {
-    border-color: var(--color-border);
+    border-color: var(--border);
   }
 
   /* Dashed screenshot placeholder from the design */
   .placeholder-box {
     display: grid;
     place-items: center;
-    border: 1px dashed rgb(255 255 255 / 0.45);
-    background: var(--color-red-tint);
-    color: rgb(255 255 255 / 0.75);
+    border: 1px dashed var(--border);
+    background: var(--card);
+    color: var(--muted);
     font-family: var(--font-mono);
     font-size: 11px;
   }
 
-  .ink .placeholder-box {
-    border-color: rgb(255 255 255 / 0.25);
-    background: #1c1a1a;
-    color: rgb(255 255 255 / 0.5);
-  }
-
   .paper .placeholder-box {
-    border: 0;
-    background: repeating-linear-gradient(-45deg, #f4f1ec 0 28px, #ebe7e0 28px 56px);
-    color: var(--color-stone);
+    background: var(--bg);
   }
 
   /* CSS-only marquee */

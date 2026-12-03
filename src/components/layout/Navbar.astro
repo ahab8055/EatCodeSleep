@@ -9,7 +9,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 const bookIsExternal = siteConfig.bookingUrl.startsWith('http');
 ---
 
-<header class="red border-b border-white/20">
+<header class="red border-b border-border">
   <nav class="container-ds flex h-[76px] items-center justify-between gap-6" aria-label="Primary">
     <Logo priority imgClass="h-[22px] md:h-[24px]" />
 
@@ -20,7 +20,7 @@ const bookIsExternal = siteConfig.bookingUrl.startsWith('http');
             <a
               href={item.href}
               aria-current={isActive(item.href) ? 'page' : undefined}
-              class="font-mono text-[11px] uppercase tracking-[0.2em] text-white/80 underline-offset-[6px] hover:text-white aria-[current=page]:text-white aria-[current=page]:underline aria-[current=page]:decoration-2"
+              class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted underline-offset-[6px] hover:text-text aria-[current=page]:text-text aria-[current=page]:underline aria-[current=page]:decoration-2"
             >
               {item.label}
             </a>
@@ -34,27 +34,27 @@ const bookIsExternal = siteConfig.bookingUrl.startsWith('http');
         href={siteConfig.bookingUrl}
         target={bookIsExternal ? '_blank' : undefined}
         rel={bookIsExternal ? 'noopener noreferrer' : undefined}
-        class="hidden border border-white bg-white px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-red transition-colors hover:border-ink hover:bg-ink hover:text-white sm:inline-flex"
+        class="hidden border border-primary bg-primary px-4 py-2.5 font-mono text-[13px] font-medium text-on-primary transition-colors hover:border-text hover:bg-text hover:text-bg sm:inline-flex"
       >
         Book a call
       </a>
 
       <details class="group relative lg:hidden">
         <summary
-          class="flex size-10 cursor-pointer list-none items-center justify-center border border-white/60 [&::-webkit-details-marker]:hidden"
+          class="flex size-10 cursor-pointer list-none items-center justify-center border border-border [&::-webkit-details-marker]:hidden"
           aria-label="Menu"
         >
           <span class="font-mono text-[11px] uppercase tracking-[0.2em] group-open:hidden">Menu</span>
           <span class="hidden font-mono text-lg group-open:inline" aria-hidden="true">×</span>
         </summary>
-        <ul class="ink absolute right-0 top-12 z-50 w-60 border border-white/15 py-2">
+        <ul class="ink absolute right-0 top-12 z-50 w-60 border border-border py-2">
           {
             primaryNav.map((item) => (
               <li>
                 <a
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
-                  class="block px-5 py-3 font-mono text-xs uppercase tracking-[0.2em] text-white/80 hover:text-white aria-[current=page]:text-red-soft"
+                  class="block px-5 py-3 font-mono text-xs uppercase tracking-[0.2em] text-muted hover:text-text aria-[current=page]:text-primary-soft"
                 >
                   {item.label}
                 </a>
@@ -64,7 +64,7 @@ const bookIsExternal = siteConfig.bookingUrl.startsWith('http');
           <li class="px-5 pb-3 pt-2 sm:hidden">
             <a
               href={siteConfig.bookingUrl}
-              class="block bg-white px-4 py-3 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-red"
+              class="block bg-primary px-4 py-3 text-center font-mono text-[13px] font-medium text-on-primary"
             >
               Book a call
             </a>

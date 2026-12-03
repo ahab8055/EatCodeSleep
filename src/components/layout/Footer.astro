@@ -3,25 +3,25 @@ import Logo from '@/components/brand/Logo.astro';
 import { footerContent, footerNavColumns, socialLinks } from '@/data/navigation';
 ---
 
-<footer class="red border-t border-white/20">
+<footer class="red border-t border-border">
   <div class="container-ds grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr_1fr] md:gap-8">
     <div class="max-w-sm">
       <Logo imgClass="h-[22px]" />
-      <p class="mt-6 text-[15px] leading-relaxed text-white">{footerContent.description}</p>
-      <a href={`mailto:${footerContent.email}`} class="mt-5 block font-mono text-xs text-white hover:underline">
+      <p class="mt-6 text-[15px] leading-relaxed text-text">{footerContent.description}</p>
+      <a href={`mailto:${footerContent.email}`} class="mt-5 block font-mono text-xs text-text hover:underline">
         {footerContent.email}
       </a>
-      <p class="mt-4 font-mono text-xs text-white/60">{footerContent.location}</p>
+      <p class="mt-4 font-mono text-xs text-muted">{footerContent.location}</p>
     </div>
 
     {
       footerNavColumns.map((column) => (
         <nav aria-label={column.title}>
-          <p class="text-label text-white">{column.title}</p>
+          <p class="text-label text-text">{column.title}</p>
           <ul class="mt-4 space-y-2">
             {column.links.map((link) => (
               <li>
-                <a href={link.href} class="text-[15px] text-white hover:underline">
+                <a href={link.href} class="text-[15px] text-text hover:underline">
                   {link.label}
                 </a>
               </li>
@@ -32,14 +32,14 @@ import { footerContent, footerNavColumns, socialLinks } from '@/data/navigation'
     }
   </div>
 
-  <div class="border-t border-white/20">
-    <div class="container-ds flex flex-col gap-3 py-5 font-mono text-[11px] text-white/70 sm:flex-row sm:items-center sm:justify-between">
+  <div class="border-t border-border">
+    <div class="container-ds flex flex-col gap-3 py-5 font-mono text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
       <p>{footerContent.copyright}</p>
       <ul class="flex flex-wrap gap-5">
         {
           socialLinks.map((link) => (
             <li>
-              <a href={link.href} target="_blank" rel="noopener noreferrer" class="hover:text-white">
+              <a href={link.href} target="_blank" rel="noopener noreferrer" class="hover:text-text">
                 {link.label === 'X (Twitter)' ? 'X' : link.label}
               </a>
             </li>
@@ -48,7 +48,7 @@ import { footerContent, footerNavColumns, socialLinks } from '@/data/navigation'
         {
           footerContent.legal.map((link) => (
             <li>
-              <a href={link.href} class="hover:text-white">
+              <a href={link.href} class="hover:text-text">
                 {link.label}
               </a>
             </li>

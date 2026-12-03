@@ -1,5 +1,6 @@
 ---
 /** Loom embed → screenshot → dashed placeholder, in that order of preference. */
+import { Play } from '@lucide/astro';
 import { cn } from '@/lib/cn';
 
 export interface Props {
@@ -12,19 +13,46 @@ export interface Props {
 }
 
 const { loomId, image, alt, caption, class: className } = Astro.props;
+
+// Click-to-load facade: the Loom iframe pulls ~3.5 MB, so render only its thumbnail until clicked.
+// Thumbnail URL carries a per-video hash, so look it up at build time; on failure show the play card without it.
+async function loomThumbnail(id: string): Promise<string | undefined> {
+  try {
+    const res = await fetch(`https://www.loom.com/v1/oembed?url=https://www.loom.com/share/${id}`);
+    if (!res.ok) return undefined;
+    const { thumbnail_url } = (await res.json()) as { thumbnail_url?: string };
+    return thumbnail_url?.replace(/\.gif$/, '.jpg'); // .jpg still is ~95 KB vs ~1.2 MB animated .gif
+  } catch {
+    return undefined;
+  }
+}
+
+const thumbnail = loomId ? await loomThumbnail(loomId) : undefined;
 ---
 
 <div class={cn('relative aspect-video w-full overflow-hidden', className)}>
   {
     loomId ? (
-      <iframe
-        src={`https://www.loom.com/embed/${loomId}?hide_owner=true&hide_share=true&hide_title=true`}
-        title={alt}
-        loading="lazy"
-        allow="fullscreen"
-        allowfullscreen
-        class="absolute inset-0 size-full border-0"
-      />
+      <button
+        type="button"
+        data-loom-id={loomId}
+        data-loom-title={alt}
+        aria-label={`Play video: ${alt}`}
+        class="group/play absolute inset-0 grid cursor-pointer place-items-center bg-card"
+      >
+        {thumbnail && (
+          <img
+            src={thumbnail}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 size-full object-cover opacity-80 transition-opacity group-hover/play:opacity-100"
+          />
+        )}
+        <span class="relative grid size-16 place-items-center rounded-full bg-primary text-on-primary shadow-lg transition-transform group-hover/play:scale-110">
+          <Play class="size-7 translate-x-0.5" aria-hidden="true" />
+        </span>
+      </button>
     ) : image ? (
       <img src={image} alt={alt} loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" />
     ) : (
@@ -34,3 +62,22 @@ const { loomId, image, alt, caption, class: className } = Astro.props;
     )
   }
 </div>
+
+<script>
+  // Swap the facade for the real player on click. A <button>, not <a>: cards wrap media in a link,
+  // and nested links get hoisted out by the HTML parser. Without JS the click falls through to the card link.
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLButtonElement>('button[data-loom-id]');
+    if (!link) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.loom.com/embed/${link.dataset.loomId}?hide_owner=true&hide_share=true&hide_title=true&autoplay=1`;
+    iframe.title = link.dataset.loomTitle ?? 'Project video';
+    iframe.allow = 'autoplay; fullscreen';
+    iframe.allowFullscreen = true;
+    iframe.className = 'absolute inset-0 size-full border-0';
+    link.replaceWith(iframe);
+    iframe.focus();
+  });
+</script>

@@ -68,15 +68,15 @@ const blogJsonLd = {
   </section>
 
   <section class="paper" aria-label="Articles">
-    <ul class="grid gap-px bg-ink/10 md:grid-cols-2 lg:grid-cols-3">
+    <ul class="grid gap-px bg-card md:grid-cols-2 lg:grid-cols-3">
       {
         allPosts.map((post) => (
           <li class="paper">
             <a href={`/blog/${post.id}/`} class="group flex h-full flex-col p-7 md:p-9">
-              <p class="text-label text-red">{post.data.category}</p>
+              <p class="text-label text-primary-soft">{post.data.category}</p>
               <h2 class="text-h4 mt-4 group-hover:underline">{post.data.title}</h2>
-              <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-stone">{post.data.description}</p>
-              <p class="mt-auto pt-8 font-mono text-[10px] uppercase tracking-[0.2em] text-stone">
+              <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{post.data.description}</p>
+              <p class="mt-auto pt-8 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
                 <time datetime={post.data.publishDate.toISOString()}>{formatPublishDate(post.data.publishDate)}</time>
                 {' · '}
                 {post.data.readingTime}

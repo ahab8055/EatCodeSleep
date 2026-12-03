@@ -71,13 +71,13 @@ const caseStudyJsonLd = {
           <div class="container-ds grid gap-10 md:grid-cols-2">
             {caseStudy.overview && (
               <div>
-                <h2 class="text-label text-red">Project overview</h2>
+                <h2 class="text-label text-primary-soft">Project overview</h2>
                 <p class="mt-4 text-[17px] leading-[1.65]">{caseStudy.overview}</p>
               </div>
             )}
             {caseStudy.problem && (
               <div>
-                <h2 class="text-label text-red">The client's problem</h2>
+                <h2 class="text-label text-primary-soft">The client's problem</h2>
                 <p class="mt-4 text-[17px] leading-[1.65]">{caseStudy.problem}</p>
               </div>
             )}
@@ -86,12 +86,12 @@ const caseStudyJsonLd = {
       )
     }
 
-    <dl class="grid grid-cols-2 gap-px bg-white/10 lg:grid-cols-4">
+    <dl class="grid grid-cols-2 gap-px bg-border lg:grid-cols-4">
       {
         caseStudy.meta.map((item) => (
           <div class="ink flex flex-col-reverse px-5 py-5 md:px-7">
             <dd class="font-display text-base font-extrabold md:text-lg">{item.value}</dd>
-            <dt class="mb-1 font-mono text-[9px] uppercase tracking-[0.3em] text-white/60">{item.label}</dt>
+            <dt class="mb-1 font-mono text-xs uppercase tracking-[0.15em] text-muted">{item.label}</dt>
           </div>
         ))
       }
@@ -119,12 +119,12 @@ const caseStudyJsonLd = {
     </section>
 
     <section class="paper" aria-label="Highlights">
-      <dl class="grid gap-px bg-ink/10 md:grid-cols-3">
+      <dl class="grid gap-px bg-card md:grid-cols-3">
         {
           caseStudy.stats.map((stat) => (
             <div class="paper flex flex-col-reverse px-7 py-10 md:px-11">
-              <dt class="mt-2 text-sm text-stone">{stat.label}</dt>
-              <dd class="text-stat text-red">{stat.value}</dd>
+              <dt class="mt-2 text-sm text-muted">{stat.label}</dt>
+              <dd class="text-stat text-primary-soft">{stat.value}</dd>
             </div>
           ))
         }
@@ -137,17 +137,17 @@ const caseStudyJsonLd = {
           <div class="container-ds grid gap-10 md:grid-cols-2">
             {caseStudy.contribution && (
               <div>
-                <h2 class="text-label text-red-soft">What EatCodeSleep did</h2>
-                <ul class="mt-4 border-t border-white/20">
+                <h2 class="text-label text-primary-soft">What EatCodeSleep did</h2>
+                <ul class="mt-4 border-t border-border">
                   {caseStudy.contribution.map((item) => (
-                    <li class="border-b border-white/20 py-3 text-[16px]">{item}</li>
+                    <li class="border-b border-border py-3 text-[16px]">{item}</li>
                   ))}
                 </ul>
               </div>
             )}
             {caseStudy.solution && (
               <div>
-                <h2 class="text-label text-red-soft">The solution</h2>
+                <h2 class="text-label text-primary-soft">The solution</h2>
                 <p class="mt-4 text-[17px] leading-[1.65]">{caseStudy.solution}</p>
               </div>
             )}
@@ -160,11 +160,11 @@ const caseStudyJsonLd = {
       <div class="container-ds grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div>
           <h2 id="built-heading" class="text-h2">Outcomes</h2>
-          <ul class="mt-6 border-t border-white/20">
+          <ul class="mt-6 border-t border-border">
             {
               project.outcomes.map((outcome, i) => (
-                <li class="flex gap-6 border-b border-white/20 py-4 text-[16px]">
-                  <span class="font-mono text-xs text-white/70">{String(i + 1).padStart(2, '0')}</span>
+                <li class="flex gap-6 border-b border-border py-4 text-[16px]">
+                  <span class="font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')}</span>
                   {outcome.label}
                 </li>
               ))
@@ -195,7 +195,7 @@ const caseStudyJsonLd = {
     <nav class="ink" aria-label="Case studies">
       <div class="container-ds flex flex-wrap items-center justify-between gap-6 py-8">
         <a href={`/work/${next.id}/`} class="group">
-          <span class="text-label text-white/60">Next project</span>
+          <span class="text-label text-muted">Next project</span>
           <span class="text-h3 mt-1 block group-hover:underline">{next.title} →</span>
         </a>
         <Button href="/work/" variant="outline">All case studies</Button>

@@ -25,7 +25,7 @@ const choiceGroups = [
 ];
 
 const inputClass =
-  'mt-2 w-full border border-white/50 bg-transparent px-4 py-3.5 text-[15px] text-white placeholder:text-white/55 focus:border-white focus:outline-none aria-[invalid=true]:border-ink';
+  'mt-2 w-full border border-border bg-transparent px-4 py-3.5 text-[15px] text-text placeholder:text-muted focus:border-text focus:outline-none aria-[invalid=true]:border-primary';
 ---
 
 <MainLayout
@@ -56,27 +56,27 @@ const inputClass =
       description={contactHero.description}
     />
     <p class="container-ds mt-4 flex items-center gap-2 font-mono text-xs lg:justify-end">
-      <span class="size-1.5 bg-ink" aria-hidden="true"></span>
+      <span class="size-1.5 bg-card" aria-hidden="true"></span>
       {contactHero.availability}
     </p>
   </section>
 
   <section id="contact-options" class="ink" aria-label="Ways to reach us">
-    <ul class="grid gap-px bg-white/10 md:grid-cols-3">
+    <ul class="grid gap-px bg-border md:grid-cols-3">
       {
         contactOptions.map((option) => {
           const Icon = icons[option.icon];
           const external = option.href.startsWith('http');
           return (
             <li class="ink flex flex-col px-7 py-9 md:px-8">
-              <Icon class="size-5 text-red-soft" aria-hidden="true" />
+              <Icon class="size-5 text-primary-soft" aria-hidden="true" />
               <h2 class="text-h4 mt-4">{option.title}</h2>
-              <p class="mt-3 text-sm leading-relaxed text-white/70">{option.description}</p>
+              <p class="mt-3 text-sm leading-relaxed text-muted">{option.description}</p>
               <a
                 href={option.href}
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
-                class="mt-6 self-start border-b-2 border-red pb-0.5 font-mono text-[11px] uppercase tracking-[0.2em] hover:text-red-soft"
+                class="mt-6 self-start border-b-2 border-primary pb-0.5 font-mono text-[13px] font-medium hover:text-primary-soft"
               >
                 {option.ctaLabel}
               </a>
@@ -90,7 +90,7 @@ const inputClass =
   <section class="grid lg:grid-cols-[1.3fr_1fr]" aria-labelledby="builder-heading">
     <div class="red px-5 py-14 md:px-12 md:py-16">
       <h2 id="builder-heading" class="text-h3">{contactFormCopy.title}</h2>
-      <p class="mt-3 max-w-lg text-[15px] text-white/85">{contactFormCopy.description}</p>
+      <p class="mt-3 max-w-lg text-[15px] text-muted">{contactFormCopy.description}</p>
 
       <form id="project-form" class="mt-10 scroll-mt-6 space-y-8" novalidate data-contact-form>
         {
@@ -101,13 +101,13 @@ const inputClass =
                 {group.options.map((option) => (
                   <label class="cursor-pointer">
                     <input type="radio" name={group.name} value={option.label} class="peer sr-only" />
-                    <span class="block border border-white/50 px-4 py-2.5 text-sm transition-colors hover:border-white peer-checked:border-white peer-checked:bg-white peer-checked:text-red peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white">
+                    <span class="block border border-border px-4 py-2.5 text-sm transition-colors hover:border-text peer-checked:border-primary peer-checked:bg-primary peer-checked:text-on-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-text">
                       {option.label}
                     </span>
                   </label>
                 ))}
               </div>
-              <p class="mt-2 font-mono text-xs text-ink" data-error={group.name} hidden />
+              <p class="mt-2 font-mono text-xs text-text" data-error={group.name} hidden />
             </fieldset>
           ))
         }
@@ -116,7 +116,7 @@ const inputClass =
           <label class="block">
             <span class="text-label">Name</span>
             <input name="name" type="text" autocomplete="name" placeholder="Your name" class={inputClass} required />
-            <span class="mt-2 block font-mono text-xs text-ink" data-error="name" hidden></span>
+            <span class="mt-2 block font-mono text-xs text-text" data-error="name" hidden></span>
           </label>
           <label class="block">
             <span class="text-label">Email</span>
@@ -128,7 +128,7 @@ const inputClass =
               class={inputClass}
               required
             />
-            <span class="mt-2 block font-mono text-xs text-ink" data-error="email" hidden></span>
+            <span class="mt-2 block font-mono text-xs text-text" data-error="email" hidden></span>
           </label>
         </div>
 
@@ -140,13 +140,13 @@ const inputClass =
             placeholder="What are you building, and what does success look like?"
             class={inputClass}
             required></textarea>
-          <span class="mt-2 block font-mono text-xs text-ink" data-error="description" hidden></span>
+          <span class="mt-2 block font-mono text-xs text-text" data-error="description" hidden></span>
         </label>
 
         <div class="flex flex-wrap items-center gap-5">
           <button
             type="submit"
-            class="min-h-12 bg-ink px-7 py-3 font-mono text-[11px] uppercase tracking-[0.22em] text-white transition-colors hover:bg-white hover:text-ink disabled:opacity-50"
+            class="min-h-12 bg-card px-7 py-3 font-mono text-[13px] font-medium text-text transition-colors hover:bg-text hover:text-bg disabled:opacity-50"
           >
             {contactFormCopy.submitLabel}
           </button>
@@ -156,24 +156,24 @@ const inputClass =
     </div>
 
     <aside class="paper px-5 py-14 md:px-10 md:py-16">
-      <p class="text-label text-red">What happens next</p>
+      <p class="text-label text-primary-soft">What happens next</p>
       <ol class="mt-6 space-y-5">
         {
           contactProcessSteps.map((step) => (
             <li class="grid grid-cols-[40px_1fr]">
-              <span class="pt-1 font-mono text-xs text-red">{step.number}</span>
+              <span class="pt-1 font-mono text-xs text-primary-soft">{step.number}</span>
               <div>
                 <h3 class="text-h5 font-display">{step.title}</h3>
-                <p class="text-sm text-stone">{step.description}</p>
+                <p class="text-sm text-muted">{step.description}</p>
               </div>
             </li>
           ))
         }
       </ol>
-      <div class="mt-8 border-t border-ink/10 pt-6">
-        <p class="text-label text-stone">Direct</p>
-        <a href={`mailto:${siteConfig.email}`} class="mt-3 block font-mono text-sm hover:text-red">{siteConfig.email}</a>
-        <p class="mt-2 font-mono text-xs text-stone">Remote Worldwide · Response within 24 hours</p>
+      <div class="mt-8 border-t border-border pt-6">
+        <p class="text-label text-muted">Direct</p>
+        <a href={`mailto:${siteConfig.email}`} class="mt-3 block font-mono text-sm hover:text-primary-soft">{siteConfig.email}</a>
+        <p class="mt-2 font-mono text-xs text-muted">Remote Worldwide · Response within 24 hours</p>
       </div>
     </aside>
   </section>

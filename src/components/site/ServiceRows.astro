@@ -12,7 +12,7 @@ export interface Props {
 const { maxTags = 6, anchors = false } = Astro.props;
 ---
 
-<ol class="border-t border-white/20">
+<ol class="border-t border-border">
   {
     services.map((service, i) => {
       const tags = service.technologies.slice(0, maxTags);
@@ -21,17 +21,17 @@ const { maxTags = 6, anchors = false } = Astro.props;
         <li
           id={anchors ? service.id : undefined}
           class:list={[
-            'group scroll-mt-6 border-b border-white/20 transition-colors duration-200 hover:bg-ink',
-            i === 2 && 'bg-ink',
+            'group scroll-mt-6 border-b border-border transition-colors duration-200 hover:bg-card',
+            i === 2 && 'bg-card',
           ]}
         >
           <div class="container-ds grid gap-4 py-8 md:grid-cols-[110px_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,0.8fr)] md:gap-6 md:py-9">
-            <span class:list={['font-mono text-xs', i === 2 ? 'text-red-soft' : 'text-white/80 group-hover:text-red-soft']}>
+            <span class:list={['font-mono text-xs', i === 2 ? 'text-primary-soft' : 'text-muted group-hover:text-primary-soft']}>
               {String(i + 1).padStart(2, '0')}
             </span>
-            <h3 class="text-h3 max-w-[14ch] text-white">{service.title}</h3>
-            <p class="max-w-md text-[15px] leading-[1.6] text-white">{service.description}</p>
-            <p class="font-mono text-[10px] leading-[1.9] text-white/70">
+            <h3 class="text-h3 max-w-[14ch] text-text">{service.title}</h3>
+            <p class="max-w-md text-[15px] leading-[1.6] text-text">{service.description}</p>
+            <p class="font-mono text-[10px] leading-[1.9] text-muted">
               {tags.slice(0, half).join(' · ')}
               <br />
               {tags.slice(half).join(' · ')}

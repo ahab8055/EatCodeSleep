@@ -29,15 +29,15 @@ const isExternal = external || Boolean(href && isAbsoluteHttpUrl(href));
 const resolvedHref = href ? withTrailingSlash(href) : undefined;
 
 const variants: Record<ButtonVariant, string> = {
-  white: 'bg-white text-red border-white hover:bg-ink hover:text-white hover:border-ink',
-  ink: 'bg-ink text-white border-ink hover:bg-white hover:text-ink hover:border-white',
-  red: 'bg-red text-white border-red hover:bg-white hover:text-red hover:border-white',
-  outline: 'bg-transparent text-white border-white/60 hover:bg-white hover:text-ink',
-  'outline-ink': 'bg-transparent text-ink border-ink hover:bg-ink hover:text-white',
+  white: 'bg-primary text-on-primary border-primary hover:bg-text hover:border-text hover:text-bg',
+  ink: 'bg-card text-text border-border hover:border-text',
+  red: 'bg-primary text-on-primary border-primary hover:bg-text hover:border-text hover:text-bg',
+  outline: 'bg-transparent text-text border-border hover:bg-text hover:text-bg',
+  'outline-ink': 'bg-transparent text-text border-border hover:bg-text hover:text-bg',
 };
 
 const classes = cn(
-  'inline-flex min-h-12 items-center justify-center border px-6 py-3 font-mono text-[11px] uppercase tracking-[0.22em] transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex min-h-12 items-center justify-center border px-6 py-3 font-mono text-[13px] font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50',
   variants[variant],
   className,
 );
