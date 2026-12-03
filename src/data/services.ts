@@ -10,18 +10,16 @@ export const servicesSection = {
 export const services: Service[] = [
   {
     id: 'web-application-development',
-    title: 'Web Application Development',
-    description:
-      'Custom web platforms built with modern technologies that are fast, scalable, and optimized for long-term growth.',
+    title: 'Web Applications',
+    description: 'Fast, scalable web platforms built on modern stacks and made to grow with you.',
     icon: 'code-2',
     technologies: ['React', 'Next.js', 'Astro', 'TypeScript', 'Node.js'],
     href: '/services/#web-application-development',
   },
   {
     id: 'mobile-app-development',
-    title: 'Mobile App Development',
-    description:
-      'Cross-platform mobile applications with exceptional user experiences and scalable backend architecture.',
+    title: 'Mobile Apps',
+    description: 'Cross-platform iOS and Android apps with a polished UX and a solid backend.',
     icon: 'smartphone',
     technologies: ['React Native', 'Expo', 'Firebase', 'App Store', 'Google Play'],
     href: '/services/#mobile-app-development',
@@ -29,8 +27,7 @@ export const services: Service[] = [
   {
     id: 'ai-integration',
     title: 'AI Integration',
-    description:
-      'Integrate large language models and AI capabilities into existing products to automate workflows and improve decision making.',
+    description: 'Add LLMs to your product to automate work and sharpen decisions.',
     icon: 'brain-circuit',
     technologies: ['OpenAI', 'Claude', 'Gemini', 'LangChain', 'RAG'],
     href: '/services/#ai-integration',
@@ -38,26 +35,23 @@ export const services: Service[] = [
   {
     id: 'ai-agents',
     title: 'AI Agents',
-    description:
-      'Build autonomous AI agents capable of reasoning, planning, document processing, customer support, and business automation.',
+    description: 'Agents that reason, plan and handle support, documents and operations.',
     icon: 'bot',
     technologies: ['OpenAI Agents', 'LangGraph', 'Vector Database', 'Memory', 'Workflows'],
     href: '/services/#ai-agents',
   },
   {
     id: 'automation-systems',
-    title: 'Automation Systems',
-    description:
-      'Automate repetitive business processes and connect your existing tools into intelligent workflows.',
+    title: 'Automation',
+    description: 'Connect your tools and turn repetitive processes into reliable workflows.',
     icon: 'workflow',
     technologies: ['n8n', 'Zapier', 'Make', 'Slack', 'HubSpot', 'Stripe'],
     href: '/services/#automation-systems',
   },
   {
     id: 'cloud-backend-engineering',
-    title: 'Cloud & Backend Engineering',
-    description:
-      'Scalable APIs, cloud infrastructure, authentication systems, databases, and deployment pipelines.',
+    title: 'Cloud & Backend',
+    description: 'APIs, auth, databases, cloud infrastructure and deploy pipelines that scale.',
     icon: 'server-cog',
     technologies: ['Node.js', 'NestJS', 'Python', 'AWS', 'Docker', 'PostgreSQL'],
     href: '/services/#cloud-backend-engineering',

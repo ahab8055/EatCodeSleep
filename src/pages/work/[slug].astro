@@ -55,7 +55,7 @@ const caseStudyJsonLd = {
   }}
 >
   <article aria-labelledby="case-heading">
-    <header class="red pb-14 pt-16 md:pt-20">
+    <header class="red py-section">
       <div class="container-ds">
         <p class="text-label">
           {project.category}{domain && <> &nbsp;·&nbsp; {domain}</>}
@@ -67,7 +67,7 @@ const caseStudyJsonLd = {
 
     {
       (caseStudy.overview || caseStudy.problem) && (
-        <section class="paper py-14" aria-label="Overview">
+        <section class="paper py-section" aria-label="Overview">
           <div class="container-ds grid gap-10 md:grid-cols-2">
             {caseStudy.overview && (
               <div>
@@ -97,7 +97,7 @@ const caseStudyJsonLd = {
       }
     </dl>
 
-    <section class="red py-10 md:py-12" aria-label={`${project.title} screenshots`}>
+    <section class="red py-section" aria-label={`${project.title} screenshots`}>
       <div class="container-ds grid gap-4 md:grid-cols-2">
         <ProjectMedia
           class="md:col-span-2"
@@ -118,11 +118,11 @@ const caseStudyJsonLd = {
       </div>
     </section>
 
-    <section class="paper" aria-label="Highlights">
-      <dl class="grid gap-px bg-card md:grid-cols-3">
+    <section class="red pb-section" aria-label="Highlights">
+      <dl class="container-ds grid gap-4 md:grid-cols-3">
         {
           caseStudy.stats.map((stat) => (
-            <div class="paper flex flex-col-reverse px-7 py-10 md:px-11">
+            <div class="card flex flex-col-reverse">
               <dt class="mt-2 text-sm text-muted">{stat.label}</dt>
               <dd class="text-stat text-primary-soft">{stat.value}</dd>
             </div>
@@ -133,7 +133,7 @@ const caseStudyJsonLd = {
 
     {
       (caseStudy.contribution || caseStudy.solution) && (
-        <section class="ink py-14" aria-label="Contribution and solution">
+        <section class="ink py-section" aria-label="Contribution and solution">
           <div class="container-ds grid gap-10 md:grid-cols-2">
             {caseStudy.contribution && (
               <div>
@@ -156,7 +156,7 @@ const caseStudyJsonLd = {
       )
     }
 
-    <section class="red py-14" aria-labelledby="built-heading">
+    <section class="red py-section" aria-labelledby="built-heading">
       <div class="container-ds grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div>
           <h2 id="built-heading" class="text-h2">Outcomes</h2>

@@ -111,7 +111,7 @@ const breadcrumbJsonLd = {
   }}
 >
   <article aria-labelledby="post-heading">
-    <header class="red pb-14 pt-16 md:pt-20">
+    <header class="red py-section">
       <div class="container-ds max-w-5xl">
         <p class="text-label">
           <a href="/blog/" class="hover:underline">Insights</a> &nbsp;·&nbsp; {post.data.category}
@@ -125,7 +125,7 @@ const breadcrumbJsonLd = {
     </header>
 
     <div class="paper">
-      <div class="container-ds grid gap-12 py-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_240px]">
+      <div class="container-ds grid gap-12 py-section lg:grid-cols-[minmax(0,1fr)_240px]">
         <div class="blog-prose max-w-[760px]">
           <Content />
         </div>
@@ -152,7 +152,7 @@ const breadcrumbJsonLd = {
   {
     related.length > 0 && (
       <section class="ink" aria-labelledby="related-heading">
-        <div class="container-ds py-14">
+        <div class="container-ds py-section">
           <h2 id="related-heading" class="text-label text-primary-soft">Keep reading</h2>
           <ul class="mt-6 grid gap-px bg-border md:grid-cols-3">
             {related.map((r) => (

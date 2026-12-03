@@ -1,3 +1,20 @@
+import {
+  type SimpleIcon,
+  siAstro,
+  siClaude,
+  siDocker,
+  siGithub,
+  siGooglegemini,
+  siN8n,
+  siNodedotjs,
+  siPostgresql,
+  siPython,
+  siReact,
+  siRedis,
+  siSupabase,
+  siTailwindcss,
+  siTypescript,
+} from 'simple-icons';
 import type { EngineeringPrinciple } from '@/types/technologies';
 
 export const engineeringPrinciples: EngineeringPrinciple[] = [
@@ -27,21 +44,22 @@ export const engineeringPrinciples: EngineeringPrinciple[] = [
   },
 ];
 
-export const technologyMarqueeItems = [
-  'React',
-  'Astro',
-  'Node.js',
-  'Python',
-  'AWS',
-  'Docker',
-  'PostgreSQL',
-  'Redis',
-  'OpenAI',
-  'Claude',
-  'Gemini',
-  'TypeScript',
-  'Tailwind CSS',
-  'n8n',
-  'Supabase',
-  'GitHub',
-] as const;
+/** Hero logo strip. `icon` comes from simple-icons; AWS and OpenAI have no icon there, so they render as text. */
+export const technologyMarqueeItems: { name: string; icon?: SimpleIcon }[] = [
+  { name: 'React', icon: siReact },
+  { name: 'Astro', icon: siAstro },
+  { name: 'Node.js', icon: siNodedotjs },
+  { name: 'Python', icon: siPython },
+  { name: 'AWS' },
+  { name: 'Docker', icon: siDocker },
+  { name: 'PostgreSQL', icon: siPostgresql },
+  { name: 'Redis', icon: siRedis },
+  { name: 'OpenAI' },
+  { name: 'Claude', icon: siClaude },
+  { name: 'Gemini', icon: siGooglegemini },
+  { name: 'TypeScript', icon: siTypescript },
+  { name: 'Tailwind CSS', icon: siTailwindcss },
+  { name: 'n8n', icon: siN8n },
+  { name: 'Supabase', icon: siSupabase },
+  { name: 'GitHub', icon: siGithub },
+];

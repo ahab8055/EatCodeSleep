@@ -42,6 +42,7 @@
   --bg: #0a1020;
   --card: #121a2e;
   --border: #1f2a44;
+  --card-border: #2a2a33;
   --primary: #ff2e2e;
   --muted: #8b95a8;
   --text: #e8ecf4;
@@ -69,7 +70,17 @@
   --font-display: 'Archivo Variable', 'Archivo Black', Impact, ui-sans-serif, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --container-ds: 1280px;
+  /* 1200px content + 2 × 48px side padding (.container-ds is border-box) */
+  --container-ds: 1296px;
+
+  /* Section vertical rhythm: 64px mobile; 96px→120px desktop (see media query below). Gives py-section, pt-section… */
+  --spacing-section: 4rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --spacing-section: clamp(6rem, 8vw, 7.5rem);
+  }
 }
 
 @layer base {
@@ -131,6 +142,33 @@
   }
 }
 
+/* Components layer so utilities like p-0 can override the card padding. */
+@layer components {
+  /* One card style site-wide. Padding is 28px; media cards use p-0 and pad their body with p-7. */
+  .card {
+    background-color: var(--card);
+    color: var(--text);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    overflow: hidden;
+    padding: 1.75rem;
+    transition:
+      border-color 200ms,
+      transform 200ms;
+  }
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover,
+    .card:focus-within {
+      transform: none;
+    }
+  }
+}
+
 @layer utilities {
   /* Inner content width: 1280 frame with ~48px gutters, as in the design */
   .container-ds {
@@ -173,6 +211,7 @@
     font-size: 11px;
   }
 
+  .card .placeholder-box,
   .paper .placeholder-box {
     background: var(--bg);
   }
@@ -182,6 +221,10 @@
     display: flex;
     width: max-content;
     animation: marquee 40s linear infinite;
+  }
+  /* Pause so a logo can be hovered */
+  .marquee-track:hover {
+    animation-play-state: paused;
   }
 
   @keyframes marquee {

@@ -1,12 +1,12 @@
 {
   "name": "EatCodeSleep",
   "short_name": "ECS",
-  "description": "Premium software agency building high-performance products, AI systems, and intelligent automation.",
+  "description": "AI software, web and mobile apps, and automation for startups and scaling teams.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
-  "background_color": "#DB0000",
-  "theme_color": "#DB0000",
+  "background_color": "#0A1020",
+  "theme_color": "#0A1020",
   "lang": "en-US",
   "icons": [
     {

@@ -1,7 +1,7 @@
 .blog-prose {
   color: var(--color-muted);
   font-size: 1.0625rem;
-  line-height: 1.75;
+  line-height: 1.6;
 }
 
 .blog-prose :where(h2, h3, h4) {

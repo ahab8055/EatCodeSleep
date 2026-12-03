@@ -1,6 +1,17 @@
 ---
-/** Numbered expertise list; row 03 sits on ink, any row inverts on hover. */
+/** Expertise grid: one card per service with a Lucide outline icon, short title, two-line description, tech tags. */
+import { Bot, BrainCircuit, CodeXml, ServerCog, Smartphone, Workflow } from '@lucide/astro';
 import { services } from '@/data/services';
+import type { ServiceIconName } from '@/types/services';
+
+const icons: Record<ServiceIconName, typeof Bot> = {
+  'code-2': CodeXml,
+  smartphone: Smartphone,
+  'brain-circuit': BrainCircuit,
+  bot: Bot,
+  workflow: Workflow,
+  'server-cog': ServerCog,
+};
 
 export interface Props {
   /** Max tech tags per row (home shows a short list) */
@@ -12,31 +23,18 @@ export interface Props {
 const { maxTags = 6, anchors = false } = Astro.props;
 ---
 
-<ol class="border-t border-border">
+<ol class="container-ds grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
   {
-    services.map((service, i) => {
-      const tags = service.technologies.slice(0, maxTags);
-      const half = Math.ceil(tags.length / 2);
+    services.map((service) => {
+      const Icon = icons[service.icon];
       return (
-        <li
-          id={anchors ? service.id : undefined}
-          class:list={[
-            'group scroll-mt-6 border-b border-border transition-colors duration-200 hover:bg-card',
-            i === 2 && 'bg-card',
-          ]}
-        >
-          <div class="container-ds grid gap-4 py-8 md:grid-cols-[110px_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,0.8fr)] md:gap-6 md:py-9">
-            <span class:list={['font-mono text-xs', i === 2 ? 'text-primary-soft' : 'text-muted group-hover:text-primary-soft']}>
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 class="text-h3 max-w-[14ch] text-text">{service.title}</h3>
-            <p class="max-w-md text-[15px] leading-[1.6] text-text">{service.description}</p>
-            <p class="font-mono text-[10px] leading-[1.9] text-muted">
-              {tags.slice(0, half).join(' · ')}
-              <br />
-              {tags.slice(half).join(' · ')}
-            </p>
-          </div>
+        <li id={anchors ? service.id : undefined} class="card flex scroll-mt-6 flex-col">
+          <Icon class="size-7 text-primary-soft" stroke-width={1.5} aria-hidden="true" />
+          <h3 class="text-h4 mt-5 text-text">{service.title}</h3>
+          <p class="mt-3 text-base leading-[1.6] text-muted">{service.description}</p>
+          <p class="mt-auto pt-6 font-mono text-[10px] leading-[1.9] text-muted">
+            {service.technologies.slice(0, maxTags).join(' · ')}
+          </p>
         </li>
       );
     })

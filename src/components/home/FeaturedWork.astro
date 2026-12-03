@@ -7,7 +7,7 @@ const [lead, ...rest] = featuredProjects;
 const domain = (href: string) => (href.startsWith('http') ? new URL(href).hostname.replace(/^www\./, '') : '');
 ---
 
-<section class="red py-20 md:py-24" aria-labelledby="featured-heading">
+<section class="red py-section" aria-labelledby="featured-heading">
   <SectionIntro
     id="featured-heading"
     label="Featured work"
@@ -18,7 +18,7 @@ const domain = (href: string) => (href.startsWith('http') ? new URL(href).hostna
   {
     lead && (
       <div class="container-ds mt-10 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <a href={`/work/${lead.id}/`} class="paper group flex flex-col">
+        <a href={`/work/${lead.id}/`} class="card group flex flex-col p-0">
           <ProjectMedia
             loomId={lead.loomId}
             image={lead.image}
@@ -31,7 +31,7 @@ const domain = (href: string) => (href.startsWith('http') ? new URL(href).hostna
               <p class="font-mono text-[10px] text-muted">{domain(lead.href)}</p>
             </div>
             <h3 class="text-h3 mt-3 group-hover:underline">{lead.title}</h3>
-            <p class="mt-3 max-w-lg text-[15px] leading-[1.6] text-muted">{lead.description}</p>
+            <p class="mt-3 max-w-lg text-base leading-[1.6] text-muted">{lead.description}</p>
             <dl class="mt-auto grid grid-cols-3 gap-4 border-t border-border pt-5">
               {lead.caseStudy?.stats.map((stat) => (
                 <div class="flex flex-col-reverse">
@@ -45,7 +45,7 @@ const domain = (href: string) => (href.startsWith('http') ? new URL(href).hostna
 
         <div class="grid gap-4">
           {rest.map((project, i) => (
-            <a href={`/work/${project.id}/`} class:list={['group flex flex-col p-7', i === 0 ? 'ink' : 'paper']}>
+            <a href={`/work/${project.id}/`} class="card group flex flex-col">
               <div class="flex items-baseline justify-between gap-4">
                 <p class:list={['text-label', i === 0 ? 'text-primary-soft' : 'text-primary-soft']}>{project.category}</p>
                 <p class="font-mono text-[10px] opacity-60">{domain(project.href)}</p>

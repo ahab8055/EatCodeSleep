@@ -23,7 +23,7 @@ const og = {
   url: seo.openGraph?.url ?? seo.canonical,
   type: seo.openGraph?.type ?? 'website',
   image: seo.openGraph?.image ?? `${SITE.url}/og-default.png`,
-  imageAlt: seo.openGraph?.imageAlt ?? siteConfig.name,
+  imageAlt: seo.openGraph?.imageAlt ?? `${siteConfig.name}: We build AI software for startups and scaling teams.`,
   siteName: seo.openGraph?.siteName ?? siteConfig.name,
   locale: seo.openGraph?.locale ?? siteConfig.locale,
   publishedTime: seo.openGraph?.publishedTime,

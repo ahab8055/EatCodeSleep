@@ -17,7 +17,7 @@ export interface HeroContent {
 
 export const heroContent: HeroContent = {
   badge: 'AI • Software • Automation',
-  headingLines: ['Build Software', 'Powered by AI.', 'Designed to Scale.'],
+  headingLines: ['We Build AI Software', 'for Startups', 'and Scaling Teams.'],
   subheading:
     'We help startups and businesses build modern web platforms, AI-powered applications, mobile experiences, and intelligent automation workflows that accelerate growth.',
   primaryCta: {

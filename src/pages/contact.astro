@@ -47,7 +47,7 @@ const inputClass =
     jsonLd: contactPageJsonLd,
   }}
 >
-  <section class="red pb-14 pt-16 md:pt-24" aria-labelledby="contact-heading">
+  <section class="red py-section" aria-labelledby="contact-heading">
     <SectionIntro
       as="h1"
       id="contact-heading"
@@ -61,14 +61,14 @@ const inputClass =
     </p>
   </section>
 
-  <section id="contact-options" class="ink" aria-label="Ways to reach us">
-    <ul class="grid gap-px bg-border md:grid-cols-3">
+  <section id="contact-options" class="ink pb-section" aria-label="Ways to reach us">
+    <ul class="container-ds grid gap-4 md:grid-cols-3">
       {
         contactOptions.map((option) => {
           const Icon = icons[option.icon];
           const external = option.href.startsWith('http');
           return (
-            <li class="ink flex flex-col px-7 py-9 md:px-8">
+            <li class="card flex flex-col">
               <Icon class="size-5 text-primary-soft" aria-hidden="true" />
               <h2 class="text-h4 mt-4">{option.title}</h2>
               <p class="mt-3 text-sm leading-relaxed text-muted">{option.description}</p>
@@ -88,7 +88,7 @@ const inputClass =
   </section>
 
   <section class="grid lg:grid-cols-[1.3fr_1fr]" aria-labelledby="builder-heading">
-    <div class="red px-5 py-14 md:px-12 md:py-16">
+    <div class="red px-5 py-section md:px-12">
       <h2 id="builder-heading" class="text-h3">{contactFormCopy.title}</h2>
       <p class="mt-3 max-w-lg text-[15px] text-muted">{contactFormCopy.description}</p>
 
@@ -155,7 +155,7 @@ const inputClass =
       </form>
     </div>
 
-    <aside class="paper px-5 py-14 md:px-10 md:py-16">
+    <aside class="paper px-5 py-section md:px-10">
       <p class="text-label text-primary-soft">What happens next</p>
       <ol class="mt-6 space-y-5">
         {

@@ -57,7 +57,7 @@ const blogJsonLd = {
     jsonLd: blogJsonLd,
   }}
 >
-  <section class="red pb-16 pt-16 md:pt-24" aria-labelledby="blog-heading">
+  <section class="red py-section" aria-labelledby="blog-heading">
     <SectionIntro
       as="h1"
       id="blog-heading"
@@ -67,12 +67,12 @@ const blogJsonLd = {
     />
   </section>
 
-  <section class="paper" aria-label="Articles">
-    <ul class="grid gap-px bg-card md:grid-cols-2 lg:grid-cols-3">
+  <section class="red pb-section" aria-label="Articles">
+    <ul class="container-ds grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {
         allPosts.map((post) => (
-          <li class="paper">
-            <a href={`/blog/${post.id}/`} class="group flex h-full flex-col p-7 md:p-9">
+          <li class="card p-0">
+            <a href={`/blog/${post.id}/`} class="group flex h-full flex-col p-7">
               <p class="text-label text-primary-soft">{post.data.category}</p>
               <h2 class="text-h4 mt-4 group-hover:underline">{post.data.title}</h2>
               <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{post.data.description}</p>

@@ -32,7 +32,7 @@ const reasons = [
     jsonLd: aboutPageJsonLd,
   }}
 >
-  <section id="process" class="red scroll-mt-6 pt-16 md:pt-24" aria-labelledby="about-heading">
+  <section id="process" class="red scroll-mt-6 py-section" aria-labelledby="about-heading">
     <SectionIntro
       as="h1"
       id="about-heading"
@@ -41,10 +41,10 @@ const reasons = [
       description={processSection.description}
     />
 
-    <ol class="mt-14 grid gap-px border-t border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+    <ol class="container-ds mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
       {
         processSteps.map((step, i) => (
-          <li class:list={['px-6 pb-14 pt-10', i === 2 ? 'ink' : 'red']}>
+          <li class="card">
             <span class:list={['text-stat block', i === 2 ? 'text-primary-soft' : 'text-text']}>
               {String(i + 1).padStart(2, '0')}
             </span>
@@ -57,7 +57,7 @@ const reasons = [
   </section>
 
   <section class="paper" aria-labelledby="why-heading">
-    <div class="container-ds grid gap-10 py-16 lg:grid-cols-2 lg:items-center">
+    <div class="container-ds grid gap-10 py-section lg:grid-cols-2 lg:items-center">
       <div>
         <p class="text-label text-primary-soft">Why teams work with us</p>
         <h2 id="why-heading" class="text-h2 mt-4">Senior engineering,<br />start to finish.</h2>
