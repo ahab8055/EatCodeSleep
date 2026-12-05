@@ -29,6 +29,9 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build Astro site
+        env:
+          # Public booking link (rendered in HTML); .env is gitignored so CI needs it here.
+          PUBLIC_GOOGLE_BOOKING_URL: https://calendar.app.google/3y2cddPMk5V1qREe8
         run: pnpm run build
 
       # Board public_html left live on Jul 14 HTML. Probe found

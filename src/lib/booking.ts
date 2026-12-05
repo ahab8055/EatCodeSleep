@@ -30,6 +30,8 @@ export function resolveBookingUrl(): string {
   if (!url) {
     const message =
       '[booking] PUBLIC_GOOGLE_BOOKING_URL is not set. Create a Google Calendar Appointment Schedule with Meet enabled and add the public booking link to .env (see .env.example).';
+    // Fallback points at the contact section itself, so a prod build without the URL ships a dead CTA.
+    if (import.meta.env.PROD) throw new Error(message);
     console.error(message);
     return BOOKING_FALLBACK;
   }
