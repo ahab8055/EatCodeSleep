@@ -190,7 +190,8 @@ jobs:
       - name: Verify production homepage title
         run: |
           set -euo pipefail
-          EXPECTED='EatCodeSleep — AI Software Agency for Web, Apps & Automation'
+          # Expect whatever title this build produced, so copy changes don't fail the check.
+          EXPECTED=$(python3 -c "import re,html; m=re.search(r'<title[^>]*>(.*?)</title>', open('dist/index.html').read(), re.I|re.S); print(html.unescape(m.group(1).strip()) if m else '')")
           echo "Deployed via FTP_SERVER_DIR=${FTP_SERVER_DIR}"
           for i in 1 2 3 4 5 6 7 8 9 10; do
             HTML=$(curl -fsSL -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' "https://eatcodesleep.org/?nocache=${GITHUB_RUN_ID}-${i}-${RANDOM}")
