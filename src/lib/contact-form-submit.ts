@@ -6,9 +6,7 @@ export interface ContactSubmitResult {
   message: string;
 }
 
-export type ContactSubmitProvider = (
-  payload: ContactFormPayload,
-) => Promise<ContactSubmitResult>;
+export type ContactSubmitProvider = (payload: ContactFormPayload) => Promise<ContactSubmitResult>;
 
 /**
  * Integration layer for contact submissions.
@@ -42,7 +40,8 @@ export const submitViaEndpoint: ContactSubmitProvider = async (payload) => {
   if (!response.ok) {
     return {
       ok: false,
-      message: 'Something went wrong while sending your message. Please try again or email contact@eatcodesleep.org.',
+      message:
+        'Something went wrong while sending your message. Please try again or email contact@eatcodesleep.org.',
     };
   }
 
@@ -69,7 +68,8 @@ export async function submitContactForm(
   } catch {
     return {
       ok: false,
-      message: 'Unable to send your message right now. Please email us at contact@eatcodesleep.org.',
+      message:
+        'Unable to send your message right now. Please email us at contact@eatcodesleep.org.',
     };
   }
 }

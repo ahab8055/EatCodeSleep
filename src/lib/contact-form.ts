@@ -25,7 +25,9 @@ function showErrors(form: HTMLFormElement, errors: ContactFormErrors): void {
     el.hidden = !message;
   });
   for (const field of ['name', 'email', 'description'] as const) {
-    form.querySelector(`[name="${field}"]`)?.setAttribute('aria-invalid', String(Boolean(errors[field])));
+    form
+      .querySelector(`[name="${field}"]`)
+      ?.setAttribute('aria-invalid', String(Boolean(errors[field])));
   }
 }
 

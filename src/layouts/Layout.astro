@@ -3,6 +3,7 @@ import '@/styles/global.css';
 import SEO from '@/components/common/SEO.astro';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
+import Cursor from '@/components/ui/Cursor.astro';
 import { siteConfig } from '@/data/site';
 import { SITE } from '@/lib/constants';
 import { buildCanonicalUrl } from '@/utils/seo';
@@ -14,11 +15,7 @@ interface Props {
   seo?: Partial<SeoProps>;
 }
 
-const {
-  title = siteConfig.name,
-  description = siteConfig.description,
-  seo = {},
-} = Astro.props;
+const { title = siteConfig.name, description = siteConfig.description, seo = {} } = Astro.props;
 
 const seoProps: SeoProps = {
   title,
@@ -60,10 +57,7 @@ const gaMeasurementId = SITE.gaMeasurementId;
     />
     <SEO {...seoProps} />
     {/* GA4 gtag — EAT-170. Full page loads, so default page_view tracking applies. */}
-    <script
-      is:inline
-      async
-      src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
     ></script>
     <script is:inline define:vars={{ gaId: gaMeasurementId }}>
       window.dataLayer = window.dataLayer || [];
@@ -78,10 +72,9 @@ const gaMeasurementId = SITE.gaMeasurementId;
     </script>
   </head>
   <body class="red font-body antialiased">
-
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-card focus:px-4 focus:py-2 focus:text-text"
+      class="focus:bg-card focus:text-text sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2"
     >
       Skip to content
     </a>
@@ -93,5 +86,6 @@ const gaMeasurementId = SITE.gaMeasurementId;
     </main>
 
     <Footer />
+    <Cursor />
   </body>
 </html>

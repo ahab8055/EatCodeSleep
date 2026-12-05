@@ -3,6 +3,8 @@ import { siteConfig } from '@/data/site';
 
 export interface HeroContent {
   badge: string;
+  status: string;
+  trust: string;
   headingLines: [string, string, string];
   subheading: string;
   primaryCta: {
@@ -16,16 +18,18 @@ export interface HeroContent {
 }
 
 export const heroContent: HeroContent = {
-  badge: 'AI • Software • Automation',
-  headingLines: ['We Build AI Software', 'for Startups', 'and Scaling Teams.'],
+  badge: 'Software studio for startups & scaling teams',
+  status: 'Currently accepting new projects',
+  trust: 'Reply within 24h · 50+ projects · 85% stay long term',
+  headingLines: ['We eat problems.', 'We code products.', 'So, you sleep easy.'],
   subheading:
-    'We help startups and businesses build modern web platforms, AI-powered applications, mobile experiences, and intelligent automation workflows that accelerate growth.',
+    'Senior engineers who take your idea, stalled MVP or AI plan to production: web platforms, mobile apps, AI and automation for startups and scaling teams.',
   primaryCta: {
-    label: 'Book Discovery Call',
+    label: 'Book a discovery call',
     href: siteConfig.bookingUrl,
   },
   secondaryCta: {
-    label: 'View Our Work',
+    label: 'View our work',
     href: '/work/',
   },
 };

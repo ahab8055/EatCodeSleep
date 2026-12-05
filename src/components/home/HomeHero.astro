@@ -1,11 +1,7 @@
 ---
 import Button from '@/components/ui/Button.astro';
-import ProjectMedia from '@/components/work/ProjectMedia.astro';
 import { heroContent, heroStats } from '@/data/hero';
-import { featuredProjects } from '@/data/projects';
 import { technologyMarqueeItems } from '@/data/technologies';
-
-const [lead] = featuredProjects;
 
 // Near-black brand colours (GitHub) would vanish on the dark strip, so they hover to the text colour instead.
 const hoverColor = (hex?: string) => {
@@ -15,71 +11,178 @@ const hoverColor = (hex?: string) => {
 };
 
 const [line1, line2, line3] = heroContent.headingLines;
-// "for Startups" → highlight the last word on an ink block, as in the design
-const line2Words = line2.split(' ');
-const highlight = line2Words.pop();
+// "So, you sleep easy." → the last two words go red
+const line3Words = line3.split(' ');
+const accent = line3Words.splice(-2).join(' ');
+const digits = Array.from({ length: 10 }, (_, d) => d);
 ---
 
 <section class="red" aria-labelledby="hero-heading">
-  <div class="container-ds grid gap-12 pb-section pt-8 md:pt-12 lg:grid-cols-2 lg:items-center">
-    <div>
-      <p class="text-label flex items-center gap-3 text-text">
-        <span class="h-px w-9 bg-muted" aria-hidden="true"></span>
-        {heroContent.badge}
-      </p>
+  <div
+    class="relative isolate flex min-h-[calc(100svh-77px)] flex-col overflow-hidden"
+    data-hero-fx
+  >
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <div
+        class="absolute inset-0 bg-[radial-gradient(60%_55%_at_82%_88%,rgba(255,46,46,0.45),transparent_70%)]"
+      >
+      </div>
+      <!-- Animated smoke (hero-smoke.ts); the gradient above is its no-WebGL fallback -->
+      <canvas
+        data-hero-smoke
+        class="absolute inset-0 size-full opacity-0 transition-opacity duration-[1600ms] data-[ready=true]:opacity-100"
+      ></canvas>
+      <div class="to-bg absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent"></div>
+    </div>
+    <!-- Behind the dot headline (z-10) so the text stays readable -->
+    <canvas
+      data-hero-blob
+      aria-hidden="true"
+      class="pointer-events-none absolute top-[-3%] right-[-2%] z-0 hidden size-[min(28vw,400px)] opacity-0 transition-opacity duration-[1600ms] data-[ready=true]:opacity-100 md:block"
+    ></canvas>
+    <canvas
+      data-hero-dots
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 z-10 size-full"></canvas>
 
-      <h1 id="hero-heading" class="text-display mt-4 text-text">
-        <span class="block">{line1}</span>
-        <span class="block">
-          {line2Words.join(' ')}
-          <span class="inline-block bg-card px-[0.12em]">{highlight}</span>
-        </span>
-        <span class="block text-text">{line3}</span>
-      </h1>
+    <div class="container-ds flex flex-1 flex-col justify-end pt-16 pb-10 md:pb-14">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+        <h1
+          id="hero-heading"
+          class="text-display text-text text-[clamp(2.1rem,6.6vw,7.6rem)]! tracking-[-0.02em]! [font-stretch:100%]! data-[dots=ready]:text-transparent data-[dots=ready]:*:*:animate-none data-[dots=ready]:**:text-transparent lg:col-span-12"
+          aria-label={heroContent.headingLines.join(' ')}
+        >
+          <span class="mask-line" aria-hidden="true"><span style="--i:0">{line1}</span></span>
+          <span class="mask-line" aria-hidden="true"><span style="--i:1">{line2}</span></span>
+          <span class="mask-line" aria-hidden="true">
+            <span style="--i:2"
+              >{line3Words.join(' ')} <span class="text-primary" data-accent>{accent}</span></span
+            >
+          </span>
+        </h1>
 
-      <p class="mt-6 max-w-xl text-[17px] leading-[1.6] text-text">{heroContent.subheading}</p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <Button href={heroContent.primaryCta.href} variant="red">{heroContent.primaryCta.label}</Button>
-        <Button href={heroContent.secondaryCta.href} variant="outline" class="border-text">{heroContent.secondaryCta.label}</Button>
+        <p class="text-label fade-up text-muted lg:col-span-4 lg:self-start lg:pt-2" style="--i:0">
+          {heroContent.badge}
+        </p>
+
+        <div class="lg:col-span-8 lg:col-start-5 lg:flex lg:items-end lg:justify-between lg:gap-10">
+          <p class="fade-up text-text/80 max-w-[38ch] text-[17px] leading-[1.55]" style="--i:1">
+            {heroContent.subheading}
+          </p>
+          <div class="fade-up mt-8 flex shrink-0 flex-wrap gap-3 lg:mt-0" style="--i:2">
+            <Button href={heroContent.primaryCta.href} variant="red" class="gap-3">
+              {heroContent.primaryCta.label}
+              <span aria-hidden="true">→</span>
+            </Button>
+            <Button href={heroContent.secondaryCta.href} variant="outline"
+              >{heroContent.secondaryCta.label}</Button
+            >
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="fade-up border-border text-muted mt-14 flex items-center justify-between border-t pt-5 md:mt-20"
+        style="--i:4"
+      >
+        <p class="text-label flex items-center gap-3">
+          <span class="pulse" aria-hidden="true"></span>{heroContent.status}
+        </p>
+        <div class="hidden items-center gap-4 md:flex" aria-hidden="true">
+          <span class="text-label">Scroll</span><span class="scroll-cue"></span>
+        </div>
+        <p class="text-label hidden sm:block">{heroContent.trust}</p>
       </div>
     </div>
-
-    {
-      lead && (
-        <figure class="card p-0">
-          <ProjectMedia
-            loomId={lead.loomId}
-            image={lead.image}
-            alt={lead.imageAlt}
-            caption={`product shot — ${lead.title}`}
-          />
-          <figcaption class="text-label flex items-center justify-between gap-4 px-7 py-5">
-            <span class="text-muted">Case study</span>
-            <a href={`/work/${lead.id}/`} class="text-text hover:underline">
-              {lead.title} →
-            </a>
-          </figcaption>
-        </figure>
-      )
-    }
   </div>
 
-  <dl class="grid grid-cols-2 gap-px border-t border-border bg-border sm:grid-cols-4">
+  <dl class="container-ds border-border grid grid-cols-2 border-y md:grid-cols-4" data-roll-stats>
     {
       heroStats.map((stat, i) => (
-        <div class:list={['flex flex-col-reverse gap-2 px-5 py-7 sm:px-4 md:py-8 lg:px-9', i === 2 ? 'ink' : 'red']}>
-          <dt class="font-mono text-xs uppercase tracking-[0.15em] text-muted">{stat.label}</dt>
-          <dd class="text-stat text-text">{stat.value}</dd>
+        <div
+          class:list={[
+            'flex flex-col gap-4 py-10 md:py-14',
+            i % 2 === 0 ? 'pr-6 md:pr-8' : 'border-border border-l pl-6',
+            i > 0 && 'md:border-border md:border-l md:pl-8',
+            i < 2 && 'border-border border-b md:border-b-0',
+          ]}
+        >
+          <dt class="text-label text-muted">{stat.label}</dt>
+          <dd class="text-display text-text order-first text-[clamp(3rem,6vw,6.2rem)] leading-[0.86] tracking-[-0.05em]">
+            <span role="img" aria-label={stat.value} class="inline-flex items-start">
+              {[...stat.value].map((ch) =>
+                /\d/.test(ch) ? (
+                  <span
+                    class="relative inline-block h-[0.86em] overflow-hidden align-top"
+                    aria-hidden="true"
+                  >
+                    <span
+                      class="digit-col flex flex-col"
+                      data-digit={ch}
+                      style={`transform: translateY(-${Number(ch) * 10}%)`}
+                    >
+                      {digits.map((d) => (
+                        <span class="block h-[0.86em] leading-[0.86]">{d}</span>
+                      ))}
+                    </span>
+                  </span>
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    class:list={[
+                      'inline-block leading-[0.86]',
+                      ch === 'h' && 'text-primary text-[0.5em] normal-case',
+                    ]}
+                  >
+                    {ch}
+                  </span>
+                ),
+              )}
+            </span>
+          </dd>
         </div>
       ))
     }
   </dl>
 
+  <script>
+    import { initHeroFx } from '@/lib/hero-fx';
+
+    const heroFx = document.querySelector<HTMLElement>('[data-hero-fx]');
+    if (heroFx) initHeroFx(heroFx);
+
+    // Rewind digit columns to 0, then roll to their value when the stats scroll into view.
+    const dl = document.querySelector<HTMLElement>('[data-roll-stats]');
+    if (dl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const cols = [...dl.querySelectorAll<HTMLElement>('[data-digit]')];
+      cols.forEach((col) => {
+        col.style.transition = 'none';
+        col.style.transform = 'translateY(0)';
+      });
+      void dl.offsetHeight; // commit the rewind before transitions come back
+      new IntersectionObserver(
+        (entries, observer) => {
+          if (!entries[0].isIntersecting) return;
+          observer.disconnect();
+          cols.forEach((col, i) => {
+            col.style.transition = '';
+            col.style.transitionDelay = `${i * 120}ms`;
+            col.style.transform = `translateY(-${Number(col.dataset.digit) * 10}%)`;
+          });
+        },
+        { threshold: 0.4 },
+      ).observe(dl);
+    }
+  </script>
+
   <div class="ink overflow-hidden py-6" aria-label="Technologies we use">
     <div class="marquee-track">
       {
         [0, 1].map((copy) => (
-          <ul class="flex shrink-0 items-center gap-12 pr-12" aria-hidden={copy === 1 ? 'true' : undefined}>
+          <ul
+            class="flex shrink-0 items-center gap-12 pr-12"
+            aria-hidden={copy === 1 ? 'true' : undefined}
+          >
             {technologyMarqueeItems.map(({ name, icon }) => (
               <li
                 class="text-muted transition-colors duration-200 hover:text-(--brand)"
@@ -91,7 +194,9 @@ const highlight = line2Words.pop();
                     <path d={icon.path} />
                   </svg>
                 ) : (
-                  <span class="font-mono text-[13px] font-medium uppercase tracking-[0.2em]">{name}</span>
+                  <span class="font-mono text-[13px] font-medium tracking-[0.2em] uppercase">
+                    {name}
+                  </span>
                 )}
               </li>
             ))}

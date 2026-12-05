@@ -1,0 +1,60 @@
+---
+// Custom cursor from the design exploration: a white dot that inverts what it passes over
+// and swells over anything clickable. Mouse/trackpad only; touch and keyboard users never see it.
+---
+
+<div
+  data-cursor
+  aria-hidden="true"
+  class="pointer-events-none fixed top-0 left-0 z-100 hidden opacity-0 transition-opacity duration-300"
+>
+  <div
+    data-cursor-dot
+    class="size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white transition-[width,height] duration-300 ease-(--ease-expo)"
+  >
+  </div>
+</div>
+
+<script>
+  const cursor = document.querySelector<HTMLElement>('[data-cursor]');
+  const dot = cursor?.querySelector<HTMLElement>('[data-cursor-dot]');
+
+  if (cursor && dot && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.documentElement.classList.add('has-cursor');
+    cursor.classList.remove('hidden');
+    // The wrapper only moves; blending lives on the dot so the whole page sits under it.
+    cursor.style.mixBlendMode = 'difference';
+
+    const target = { x: -100, y: -100 };
+    const pos = { ...target };
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    addEventListener(
+      'pointermove',
+      (e) => {
+        target.x = e.clientX;
+        target.y = e.clientY;
+        cursor.classList.replace('opacity-0', 'opacity-100');
+        const interactive = (e.target as Element).closest(
+          'a, button, summary, label, input, select, textarea, [role="button"]',
+        );
+        dot.classList.toggle('size-3', !interactive);
+        dot.classList.toggle('size-[54px]', !!interactive);
+      },
+      { passive: true },
+    );
+    document.documentElement.addEventListener('pointerleave', () =>
+      cursor.classList.replace('opacity-100', 'opacity-0'),
+    );
+
+    const tick = () => {
+      // Light easing, like the reference spring; reduced motion snaps.
+      const k = reduced ? 1 : 0.35;
+      pos.x += (target.x - pos.x) * k;
+      pos.y += (target.y - pos.y) * k;
+      cursor.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+</script>
