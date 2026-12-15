@@ -39,7 +39,7 @@ Owners: **You** = content, decisions and client contact. **Claude** = code, copy
 - [ ] Gradcut: problem, what you built, scale, results. *#3*
 
 ### Phase 2: Code fixes that need no new content (Claude, can start now)
-- [x] #4 Hero performance. Root cause: with no GPU (PSI's machines, weak or blocklisted GPUs), the smoke and blob WebGL shaders render on the CPU, giving 200+ long tasks and 3–5 s of blocking. Fix: `failIfMajorPerformanceCaveat` on both contexts, so they fall back to the CSS gradient. Local no-GPU test: 3.2–4.6 s → 0 ms. GPU machines unchanged. **To do: re-run PSI after deploy.**
+- [x] #4 Hero performance. Root cause: with no GPU (PSI's machines, weak or blocklisted GPUs), the smoke and blob WebGL shaders render on the CPU, giving 200+ long tasks and 3–5 s of blocking. Fix: `failIfMajorPerformanceCaveat` on both contexts, so they fall back to the CSS gradient. Local no-GPU test: 3.2–4.6 s → 0 ms. GPU machines unchanged. Live: home desktop 59 → 83–90, TBT 5,330 → 20–240 ms; mobile 86 → 89; a11y 100. Dot fly-in made cheaper afterwards (not yet re-measured on PSI).
 - [x] #1 Stat values are real text (visually hidden). The rolling digits moved into CSS `::before`, so page text reads "50+ 98% <24h 85%" instead of "0123456789".
 - [x] #9 CSS inlined (`inlineStylesheets: 'always'`, 8 KB gzip), so no render-blocking stylesheet remains.
 - [x] #9 Cache: `_headers` is ignored by LiteSpeed. Added scoped `.htaccess` in `_astro/` and `fonts/` (1 year, immutable); deploy now uploads only those two dotfiles.
@@ -79,3 +79,10 @@ Owners: **You** = content, decisions and client contact. **Claude** = code, copy
 5. **Work list:** which 10–12 projects stay visible?
 6. **Hero visuals:** keep the WebGL effects (optimised), or simplify them? Also, is the dotted headline readable enough, or should it be solid text?
 7. **Shopzone:** what is the correct store link?
+
+---
+
+## Increment 1 shipped (2026-12-15)
+Live on main: founder positioning, unified CTAs, MVP offer block, FAQ, new hero stats, contact form options, Work list cleanup, perf, a11y and caching fixes. Testimonial drafts are in Gmail with recipients blank.
+
+**Waiting on you:** 30-min and evening slots in Google Calendar · send the 4 testimonial drafts · founder name, photo, LinkedIn and bio · client outcome numbers and the Gradcut story · logo permissions.
