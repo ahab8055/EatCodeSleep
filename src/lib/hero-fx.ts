@@ -148,7 +148,9 @@ function initDots(root: HTMLElement, pointer: { x: number; y: number }, reduced:
     draw();
   };
 
-  const draw = () => {
+  // In motion, squares (rect) are several times cheaper than arcs and look the same at this size;
+  // the settled frame is drawn with round dots.
+  const draw = (moving = false) => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const [red, colour] of [
       [false, '#e8ecf4'],
@@ -158,15 +160,21 @@ function initDots(root: HTMLElement, pointer: { x: number; y: number }, reduced:
       ctx.beginPath();
       for (const d of dots) {
         if (d.red !== red) continue;
-        ctx.moveTo(d.x + size, d.y);
-        ctx.arc(d.x, d.y, size, 0, Math.PI * 2);
+        if (moving) {
+          ctx.rect(d.x - size, d.y - size, size * 2, size * 2);
+        } else {
+          ctx.moveTo(d.x + size, d.y);
+          ctx.arc(d.x, d.y, size, 0, Math.PI * 2);
+        }
       }
       ctx.fill();
     }
   };
 
+  let wasMoving = true;
   const step = () => {
     const r2 = REPEL_RADIUS * REPEL_RADIUS;
+    let moving = false;
     for (const d of dots) {
       const dx = d.x - pointer.x;
       const dy = d.y - pointer.y;
@@ -181,8 +189,12 @@ function initDots(root: HTMLElement, pointer: { x: number; y: number }, reduced:
       d.vy = (d.vy + (d.ty - d.y) * 0.06) * 0.82;
       d.x += d.vx;
       d.y += d.vy;
+      if (Math.abs(d.vx) + Math.abs(d.vy) > 0.01) moving = true;
     }
-    draw();
+    // Settled dots look identical frame to frame: draw them round once, then skip redraws.
+    if (moving) draw(true);
+    else if (wasMoving) draw();
+    wasMoving = moving;
   };
 
   let timer = 0;
