@@ -39,8 +39,8 @@ export function initHeroFx(root: HTMLElement) {
   const smoke = smokeCanvas ? initSmoke(smokeCanvas, pointer) : null;
   let blob: { draw: (t: number) => void } | null = null;
   const blobCanvas = root.querySelector<HTMLCanvasElement>('[data-hero-blob]');
-  // three.js is heavy: load it only where the blob is shown (md+), after first paint.
-  if (blobCanvas && blobCanvas.offsetWidth) {
+  // three.js is heavy: load it only where the blob is shown (md+), after first paint, and only with a real GPU.
+  if (blobCanvas && blobCanvas.offsetWidth && hasFastWebGL()) {
     import('./hero-blob')
       .then(({ initBlob }) => {
         blob = initBlob(blobCanvas, pointer, root);
@@ -64,6 +64,13 @@ export function initHeroFx(root: HTMLElement) {
     if (visible && !frame) frame = requestAnimationFrame(loop);
   }).observe(root);
   frame = requestAnimationFrame(loop);
+}
+
+/** False on software-only WebGL (no GPU), where the shaders would stall the main thread. */
+function hasFastWebGL() {
+  const gl = document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true });
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  return Boolean(gl);
 }
 
 function initDots(root: HTMLElement, pointer: { x: number; y: number }, reduced: boolean) {
