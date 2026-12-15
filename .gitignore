@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 
 .claude/
+
+# Redesign baseline screenshots stay local (7 MB of PNG)
+docs/baseline/*/screenshots/
