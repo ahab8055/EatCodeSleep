@@ -2,9 +2,9 @@ import type { Service } from '@/types/services';
 
 export const servicesSection = {
   label: 'Our Expertise',
-  headingLines: ['Engineering solutions', 'that drive growth.'] as const,
+  headingLines: ['What we build', 'for founders.'] as const,
   description:
-    'EatCodeSleep designs and builds scalable software products, AI solutions, automation systems, and cloud platforms for startups and businesses.',
+    'We design and build the first version of your product, plus the AI, automation and cloud foundations it needs to grow after launch.',
 } as const;
 
 export const services: Service[] = [

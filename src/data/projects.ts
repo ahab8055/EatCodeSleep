@@ -617,23 +617,6 @@ export const projects: WorkProject[] = [
     imageAlt: 'Stylized mockup of Spot Social community events booking app',
   },
   {
-    id: 'shopzone',
-    title: 'Shopzone',
-    category: 'E-commerce Mobile',
-    description:
-      'An ecommerce storefront app where shoppers buy products and earn loyalty points across mobile commerce flows.',
-    technologies: ['React Native', 'Android'],
-    outcomes: [
-      { label: 'Mobile product shopping experience' },
-      { label: 'Points and rewards for purchases' },
-    ],
-    filters: ['mobile', 'saas'],
-    visual: 'mobile-learning',
-    featured: false,
-    href: 'https://play.google.com/store/search?q=shopzone+app&c=apps&hl=en',
-    imageAlt: 'Stylized mockup of Shopzone ecommerce and rewards mobile app',
-  },
-  {
     id: 'lilli-health',
     title: 'Lilli Health',
     category: 'Health Tracking',
@@ -725,34 +708,6 @@ export const projects: WorkProject[] = [
     featured: false,
     href: 'https://play.google.com/store/apps/details?id=com.ujudebug.dailymart&hl=en',
     imageAlt: 'Stylized mockup of Dailymart grocery commerce mobile flows',
-  },
-  {
-    id: 'kid-learning-app',
-    title: 'Kid Learning App',
-    category: 'EdTech Mobile',
-    description:
-      'A children’s learning Android application delivering interactive educational content for early learners.',
-    technologies: ['Android'],
-    outcomes: [{ label: 'Interactive early-learning experiences' }],
-    filters: ['mobile'],
-    visual: 'mobile-learning',
-    featured: false,
-    href: 'https://play.google.com/store/apps/details?id=com.elearning.yoga.e_learningapp',
-    imageAlt: 'Stylized mockup of a kid-focused mobile learning application',
-  },
-  {
-    id: 'interval-trainer',
-    title: 'Interval Trainer',
-    category: 'Fitness Mobile',
-    description:
-      'A training app for interval workouts and progress tracking across guided fitness sessions.',
-    technologies: ['Android'],
-    outcomes: [{ label: 'Guided interval training sessions' }],
-    filters: ['mobile'],
-    visual: 'mobile-learning',
-    featured: false,
-    href: 'https://play.google.com/store/apps/details?id=be.webelite.intervaltrainer&hl=en',
-    imageAlt: 'Stylized mockup of Interval Trainer workout tracking screens',
   },
   {
     id: 'restaurant-pos-pwa',

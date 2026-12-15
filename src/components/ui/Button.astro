@@ -29,9 +29,9 @@ const isExternal = external || Boolean(href && isAbsoluteHttpUrl(href));
 const resolvedHref = href ? withTrailingSlash(href) : undefined;
 
 const variants: Record<ButtonVariant, string> = {
-  white: 'bg-primary text-on-primary border-primary hover:bg-text hover:border-text hover:text-bg',
+  white: 'bg-primary-fill text-on-primary border-primary-fill hover:bg-text hover:border-text hover:text-bg',
   ink: 'bg-card text-text border-border hover:border-text',
-  red: 'bg-primary text-on-primary border-primary hover:bg-text hover:border-text hover:text-bg',
+  red: 'bg-primary-fill text-on-primary border-primary-fill hover:bg-text hover:border-text hover:text-bg',
   outline: 'bg-transparent text-text border-border hover:bg-text hover:text-bg',
   'outline-ink': 'bg-transparent text-text border-border hover:bg-text hover:text-bg',
 };

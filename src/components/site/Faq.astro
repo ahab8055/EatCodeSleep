@@ -1,0 +1,26 @@
+---
+/** Buyer FAQ as native <details> (keyboard + screen-reader accessible, no JS). Services + Contact. */
+import { faqs } from '@/data/engagement';
+---
+
+<section class="red py-section" aria-labelledby="faq-heading">
+  <div class="container-ds grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+    <div>
+      <p class="text-label">FAQ</p>
+      <h2 id="faq-heading" class="text-h2 mt-4">Questions founders ask us.</h2>
+    </div>
+    <div class="border-t border-border">
+      {
+        faqs.map((item) => (
+          <details class="group border-b border-border">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-h5 font-display [&::-webkit-details-marker]:hidden">
+              {item.q}
+              <span class="font-mono text-lg text-muted transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="max-w-2xl pb-6 text-[15px] leading-[1.65] text-muted">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

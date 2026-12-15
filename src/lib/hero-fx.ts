@@ -116,7 +116,7 @@ function initDots(root: HTMLElement, pointer: { x: number; y: number }, reduced:
 
     // Sample the mask on a grid; dot pitch scales with the type.
     const gap = Math.max(2, Math.round(fontSize / 30));
-    size = Math.max(0.7, gap * 0.34); // dot radius
+    size = Math.max(0.8, gap * 0.42); // dot radius: larger dots so letters read near-solid
     const { data } = m.getImageData(0, 0, mask.width, mask.height);
     const first = dots.length === 0;
     const next: Dot[] = [];

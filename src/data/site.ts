@@ -17,6 +17,8 @@ export interface SiteConfig {
   email: string;
   /** Google Calendar Appointment Schedule (Meet) public booking page */
   bookingUrl: string;
+  /** One primary + one secondary CTA label site-wide */
+  cta: { primary: string; secondary: string; secondaryHref: string };
   navigation: NavItem[];
   footer: {
     navigation: NavItem[];
@@ -28,12 +30,17 @@ export const siteConfig: SiteConfig = {
   name: SITE.name,
   tagline: 'Software that works as hard as you do.',
   description:
-    'EatCodeSleep is a premium software agency building high-performance products, platforms, and digital experiences.',
+    'EatCodeSleep is a software and AI agency helping early-stage founders design, build and launch their first product.',
   url: SITE.url,
   locale: SITE.locale,
   twitterHandle: SITE.twitterHandle,
   email: 'contact@eatcodesleep.org',
   bookingUrl,
+  cta: {
+    primary: 'Book a free 30-min call',
+    secondary: 'Send project details',
+    secondaryHref: '/contact/#project-form',
+  },
   navigation: [
     { label: 'Home', href: '/' },
     { label: 'Services', href: '/services/' },

@@ -4,7 +4,7 @@ export const processSection = {
   label: 'Our Process',
   headingLines: ['Turning ideas', 'into production-ready software.'] as const,
   description:
-    'Every successful product follows a structured engineering process focused on planning, quality, iteration, and long-term scalability.',
+    'How we take a founder\'s idea from the first call to a launched product, and keep improving it after launch.',
 } as const;
 
 export const processSteps: ProcessStep[] = [

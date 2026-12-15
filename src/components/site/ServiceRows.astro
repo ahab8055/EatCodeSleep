@@ -18,9 +18,11 @@ export interface Props {
   maxTags?: number;
   /** Render rows as anchor targets (services page) */
   anchors?: boolean;
+  /** h2 when directly under the page h1 (services page) */
+  headingTag?: 'h2' | 'h3';
 }
 
-const { maxTags = 6, anchors = false } = Astro.props;
+const { maxTags = 6, anchors = false, headingTag: Heading = 'h3' } = Astro.props;
 ---
 
 <ol class="container-ds grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -30,7 +32,7 @@ const { maxTags = 6, anchors = false } = Astro.props;
       return (
         <li id={anchors ? service.id : undefined} class="card flex scroll-mt-6 flex-col">
           <Icon class="size-7 text-primary-soft" stroke-width={1.5} aria-hidden="true" />
-          <h3 class="text-h4 mt-5 text-text">{service.title}</h3>
+          <Heading class="text-h4 mt-5 text-text">{service.title}</Heading>
           <p class="mt-3 text-base leading-[1.6] text-muted">{service.description}</p>
           <p class="mt-auto pt-6 font-mono text-[10px] leading-[1.9] text-muted">
             {service.technologies.slice(0, maxTags).join(' · ')}

@@ -55,6 +55,8 @@
   /* Text on filled --primary (buttons). White reads better than dark navy here, though at 3.6:1 it
      only meets AA for large/bold text, not 13px labels. */
   --on-primary: #fff;
+  /* Fill behind --on-primary text: white on #ff2e2e is 3.7:1 (fails AA for 13px labels); this is 4.8:1. */
+  --primary-fill: #dc2626;
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: dark;
 }
@@ -69,6 +71,7 @@
   --color-foreground: var(--text);
   --color-primary-soft: var(--primary-soft);
   --color-on-primary: var(--on-primary);
+  --color-primary-fill: var(--primary-fill);
 }
 
 @theme {
@@ -339,6 +342,11 @@
   /* Rolling stat digits: columns sit at their final value; JS rewinds and rolls them */
   .digit-col {
     transition: transform 2200ms var(--ease-expo);
+  }
+  /* Digits live in generated content so page text holds only the real value (see HomeHero sr-only span) */
+  .digit-col::before {
+    content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9';
+    white-space: pre;
   }
 
   @media (prefers-reduced-motion: reduce) {

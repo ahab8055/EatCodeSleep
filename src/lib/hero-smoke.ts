@@ -57,6 +57,8 @@ export function initSmoke(canvas: HTMLCanvasElement, pointer: { x: number; y: nu
     antialias: false,
     alpha: false,
     powerPreference: 'low-power',
+    // Software GL renders this full-screen shader on the CPU; return null and keep the CSS gradient fallback.
+    failIfMajorPerformanceCaveat: true,
   });
   if (!gl) return null;
 

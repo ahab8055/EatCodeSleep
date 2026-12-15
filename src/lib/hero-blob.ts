@@ -60,6 +60,8 @@ export function initBlob(
     alpha: true,
     antialias: true,
     powerPreference: 'high-performance',
+    // No GPU (software GL) would render this on the CPU and stall the page for seconds: throw, caller skips the blob.
+    failIfMajorPerformanceCaveat: true,
   });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 

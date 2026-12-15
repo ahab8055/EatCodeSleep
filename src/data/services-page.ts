@@ -4,9 +4,11 @@ import { buildCanonicalUrl } from '@/utils/seo';
 export const servicesPageSeo = {
   title: 'Software Development & AI Automation Services',
   description:
-    'EatCodeSleep helps businesses build custom software, AI applications, mobile apps, and automation systems using modern technologies.',
+    'Software and AI development for early-stage founders: MVP development, web and mobile apps, AI integration, AI agents, automation and cloud backends.',
   canonical: buildCanonicalUrl('/services'),
   keywords: [
+    'MVP development agency',
+    'Software agency for startup founders',
     'Custom software development',
     'AI development services',
     'AI automation agency',

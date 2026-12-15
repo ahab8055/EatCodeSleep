@@ -5,13 +5,14 @@ import FeaturedWork from '@/components/home/FeaturedWork.astro';
 import SectionIntro from '@/components/site/SectionIntro.astro';
 import ServiceRows from '@/components/site/ServiceRows.astro';
 import CtaInk from '@/components/site/CtaInk.astro';
+import EngagementBlock from '@/components/site/EngagementBlock.astro';
 import { servicesSection } from '@/data/services';
 import { buildCanonicalUrl, organizationJsonLd, websiteJsonLd } from '@/utils/seo';
 
 const canonical = buildCanonicalUrl('/');
-const homeTitle = 'EatCodeSleep — AI Software for Startups & Scaling Teams';
+const homeTitle = 'EatCodeSleep — Software & AI Agency for Early-Stage Founders';
 const homeDescription =
-  'EatCodeSleep builds modern software, AI-powered applications, and intelligent automation for startups and growing businesses.';
+  'EatCodeSleep is a software and AI agency for early-stage founders. Senior engineers design, build and launch your MVP, web or mobile app, and AI features.';
 ---
 
 <MainLayout
@@ -34,7 +35,7 @@ const homeDescription =
     <SectionIntro
       id="expertise-heading"
       label={servicesSection.label}
-      lines={['Engineering', 'solutions', 'that drive growth.']}
+      lines={['What we', 'build for', 'founders.']}
       description={servicesSection.description}
     />
     <div class="mt-12">
@@ -42,12 +43,14 @@ const homeDescription =
     </div>
   </section>
 
+  <EngagementBlock />
+
   <FeaturedWork />
 
   <CtaInk
     label="Ready to build something great?"
-    lines={['Have an idea?', "Let's turn it", 'into reality.']}
-    description="Whether you need a new digital product, AI integration, automation workflow, or a scalable software platform, our team is ready to help you build it."
+    lines={['Have an idea?', "Let's get it", 'launched.']}
+    description="Bring an idea, a prototype or a half-built MVP. On a free call we'll tell you what it takes to launch it."
     aside
   />
 </MainLayout>

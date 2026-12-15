@@ -14,7 +14,6 @@ const [line1, line2, line3] = heroContent.headingLines;
 // "So, you sleep easy." → the last two words go red
 const line3Words = line3.split(' ');
 const accent = line3Words.splice(-2).join(' ');
-const digits = Array.from({ length: 10 }, (_, d) => d);
 ---
 
 <section class="red" aria-labelledby="hero-heading">
@@ -109,33 +108,26 @@ const digits = Array.from({ length: 10 }, (_, d) => d);
         >
           <dt class="text-label text-muted">{stat.label}</dt>
           <dd class="text-display text-text order-first text-[clamp(3rem,6vw,6.2rem)] leading-[0.86] tracking-[-0.05em]">
-            <span role="img" aria-label={stat.value} class="inline-flex items-start">
+            {/* Real value as text for crawlers and screen readers; the rolling columns are CSS-only (::before) */}
+            <span class="sr-only">{stat.value}</span>
+            <span aria-hidden="true" class="inline-flex items-start">
               {[...stat.value].map((ch) =>
                 /\d/.test(ch) ? (
-                  <span
-                    class="relative inline-block h-[0.86em] overflow-hidden align-top"
-                    aria-hidden="true"
-                  >
+                  <span class="relative inline-block h-[0.86em] overflow-hidden align-top">
                     <span
-                      class="digit-col flex flex-col"
+                      class="digit-col block leading-[0.86]"
                       data-digit={ch}
                       style={`transform: translateY(-${Number(ch) * 10}%)`}
-                    >
-                      {digits.map((d) => (
-                        <span class="block h-[0.86em] leading-[0.86]">{d}</span>
-                      ))}
-                    </span>
+                    ></span>
                   </span>
                 ) : (
                   <span
-                    aria-hidden="true"
+                    data-ch={ch}
                     class:list={[
-                      'inline-block leading-[0.86]',
+                      'inline-block leading-[0.86] before:content-[attr(data-ch)]',
                       ch === 'h' && 'text-primary text-[0.5em] normal-case',
                     ]}
-                  >
-                    {ch}
-                  </span>
+                  />
                 ),
               )}
             </span>

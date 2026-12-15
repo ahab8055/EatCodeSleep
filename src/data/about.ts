@@ -1,20 +1,21 @@
 import { SITE } from '@/lib/constants';
 import { buildCanonicalUrl } from '@/utils/seo';
 import { siteConfig } from '@/data/site';
+import { socialLinks } from '@/data/navigation';
 
 export const aboutPageSeo = {
-  title: 'About · Software Engineering & AI Innovation',
+  title: 'About · Software & AI Agency for Founders',
   description:
-    'Learn about EatCodeSleep, a software engineering company building modern applications, AI solutions, and automation systems for businesses worldwide.',
+    'Meet EatCodeSleep, a software and AI agency that helps early-stage founders turn ideas into launched products.',
   canonical: buildCanonicalUrl('/about'),
   keywords: [
     'About EatCodeSleep',
-    'software engineering company',
+    'software agency for founders',
     'AI innovation',
     'software craftsmanship',
     'engineering philosophy',
   ],
-  socialTitle: 'About EatCodeSleep | Software Engineering & AI Innovation',
+  socialTitle: 'About EatCodeSleep | Software & AI Agency for Founders',
 } as const;
 
 export const aboutPageJsonLd = {
@@ -33,6 +34,6 @@ export const aboutPageJsonLd = {
       'Cloud engineering',
       'Product design',
     ],
-    sameAs: [],
+    sameAs: socialLinks.map((link) => link.href),
   },
 };

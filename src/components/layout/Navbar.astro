@@ -34,9 +34,9 @@ const bookIsExternal = siteConfig.bookingUrl.startsWith('http');
         href={siteConfig.bookingUrl}
         target={bookIsExternal ? '_blank' : undefined}
         rel={bookIsExternal ? 'noopener noreferrer' : undefined}
-        class="hidden border border-primary bg-primary px-4 py-2.5 font-mono text-[13px] font-medium text-on-primary transition-colors hover:border-text hover:bg-text hover:text-bg sm:inline-flex"
+        class="hidden border border-primary-fill bg-primary-fill px-4 py-2.5 font-mono text-[13px] font-medium text-on-primary transition-colors hover:border-text hover:bg-text hover:text-bg sm:inline-flex"
       >
-        Book a call
+        {siteConfig.cta.primary}
       </a>
 
       <details class="group relative lg:hidden">
@@ -64,9 +64,11 @@ const bookIsExternal = siteConfig.bookingUrl.startsWith('http');
           <li class="px-5 pb-3 pt-2 sm:hidden">
             <a
               href={siteConfig.bookingUrl}
-              class="block bg-primary px-4 py-3 text-center font-mono text-[13px] font-medium text-on-primary"
+              target={bookIsExternal ? '_blank' : undefined}
+              rel={bookIsExternal ? 'noopener noreferrer' : undefined}
+              class="block bg-primary-fill px-4 py-3 text-center font-mono text-[13px] font-medium text-on-primary"
             >
-              Book a call
+              {siteConfig.cta.primary}
             </a>
           </li>
         </ul>

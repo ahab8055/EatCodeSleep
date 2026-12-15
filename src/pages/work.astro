@@ -6,8 +6,10 @@ import CtaPaper from '@/components/site/CtaPaper.astro';
 import { featuredProjects, projects, workPageJsonLd, workPageSeo } from '@/data/projects';
 
 const featuredIds = new Set(featuredProjects.map((p) => p.id));
-const otherProjects = projects.filter((p) => !featuredIds.has(p.id));
 const isExternal = (href: string) => href.startsWith('http');
+const otherProjects = projects.filter((p) => !featuredIds.has(p.id) && isExternal(p.href));
+// Projects with no public link (client NDAs, internal tools) are counted, not listed.
+const ndaCount = projects.filter((p) => !featuredIds.has(p.id) && !isExternal(p.href)).length;
 ---
 
 <MainLayout
@@ -33,7 +35,7 @@ const isExternal = (href: string) => href.startsWith('http');
       id="work-heading"
       label="Client work"
       lines={['Built', 'for our', 'clients.']}
-      description="Every project is designed around performance, scalability, usability, and measurable business results."
+      description="Products we've designed, built and launched for our clients."
     />
   </section>
 
@@ -41,14 +43,12 @@ const isExternal = (href: string) => href.startsWith('http');
     featuredProjects.map((project, i) => (
       <article class:list={['border-b border-border', i % 2 === 1 ? 'ink' : 'red']} aria-labelledby={`p-${project.id}`}>
         <div class="container-ds grid gap-8 py-10 md:py-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)_minmax(0,0.55fr)] lg:items-center lg:gap-9">
-          <a href={`/work/${project.id}/`} class="block" tabindex="-1" aria-hidden="true">
-            <ProjectMedia
-              loomId={project.loomId}
-              image={project.image}
-              alt={project.imageAlt}
-              caption={`screenshot — ${project.title}`}
-            />
-          </a>
+          <ProjectMedia
+            loomId={project.loomId}
+            image={project.image}
+            alt={project.imageAlt}
+            caption={`screenshot — ${project.title}`}
+          />
           <div>
             <p class:list={['text-label', i % 2 === 1 ? 'text-primary-soft' : 'text-text']}>{project.category}</p>
             <h2 id={`p-${project.id}`} class="font-display mt-3 text-4xl leading-none tracking-[-0.04em] md:text-5xl">
@@ -92,22 +92,25 @@ const isExternal = (href: string) => href.startsWith('http');
                   <td class="hidden py-4 pr-4 text-sm text-muted sm:table-cell">{project.category}</td>
                   <td class="hidden py-4 pr-4 font-mono text-[10px] text-muted md:table-cell">{project.technologies.slice(0, 4).join(' · ')}</td>
                   <td class="py-4 text-right">
-                    {isExternal(project.href) && (
-                      <a
-                        href={project.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="font-mono text-[10px] uppercase tracking-[0.2em] underline-offset-4 hover:underline"
-                      >
-                        Visit ↗<span class="sr-only"> {project.title}</span>
-                      </a>
-                    )}
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-[10px] uppercase tracking-[0.2em] underline-offset-4 hover:underline"
+                    >
+                      Visit ↗<span class="sr-only"> {project.title}</span>
+                    </a>
                   </td>
                 </tr>
               ))
             }
           </tbody>
         </table>
+        {ndaCount > 0 && (
+          <p class="mt-6 font-mono text-xs text-muted">
+            + {ndaCount} more projects under NDA across web, mobile and AI.
+          </p>
+        )}
       </div>
     </div>
   </section>

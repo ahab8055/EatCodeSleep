@@ -18,14 +18,14 @@ export interface HeroContent {
 }
 
 export const heroContent: HeroContent = {
-  badge: 'Software studio for startups & scaling teams',
+  badge: 'Software agency for early-stage founders',
   status: 'Currently accepting new projects',
-  trust: 'Reply within 24h · 50+ projects · 85% stay long term',
+  trust: 'Reply within 24h · 50+ projects · 10 apps live',
   headingLines: ['We eat problems.', 'We code products.', 'So, you sleep easy.'],
   subheading:
-    'Senior engineers who take your idea, stalled MVP or AI plan to production: web platforms, mobile apps, AI and automation for startups and scaling teams.',
+    'Senior engineers who take your idea, prototype or stalled MVP to a launched product: web and mobile apps, AI features and automation.',
   primaryCta: {
-    label: 'Book a discovery call',
+    label: siteConfig.cta.primary,
     href: siteConfig.bookingUrl,
   },
   secondaryCta: {
@@ -45,7 +45,7 @@ export const primaryNav: NavItem[] = [
 
 export const heroStats = [
   { value: '50+', label: 'Projects delivered' },
-  { value: '98%', label: 'Client satisfaction' },
-  { value: '<24h', label: 'Average response' },
-  { value: '85%', label: 'Long-term partnerships' },
+  { value: '10', label: 'Apps live in stores' },
+  { value: '<24h', label: 'Reply time' },
+  { value: '100%', label: 'Code & IP yours' },
 ] as const;

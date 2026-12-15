@@ -167,7 +167,8 @@ jobs:
                               ftp.mkd(part)
                               ftp.cwd(part)
                   for name in filenames:
-                      if name.startswith("."):
+                      # Dotfiles stay local, except the scoped cache rules in _astro/ and fonts/.
+                      if name.startswith(".") and not (name == ".htaccess" and rel in ("_astro", "fonts")):
                           continue
                       local_file = Path(dirpath) / name
                       with local_file.open("rb") as fh:
