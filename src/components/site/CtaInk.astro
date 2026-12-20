@@ -19,7 +19,9 @@ const { label, lines, description, aside = false, compact = false } = Astro.prop
   <div
     class:list={[
       'container-ds grid gap-10',
-      compact ? 'py-section lg:grid-cols-[1fr_auto] lg:items-center' : 'py-section lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-end',
+      compact
+        ? 'py-section lg:grid-cols-[1fr_auto] lg:items-center'
+        : 'py-section lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-end',
     ]}
   >
     <div>
@@ -27,12 +29,16 @@ const { label, lines, description, aside = false, compact = false } = Astro.prop
       <h2 id="cta-heading" class:list={[compact ? 'text-h2' : 'text-h1', label && 'mt-5']}>
         {lines.map((line) => <span class="block">{line}</span>)}
       </h2>
-      <p class="mt-6 max-w-xl text-[16px] leading-[1.65] text-muted">{description}</p>
+      <p class="text-muted mt-6 max-w-xl text-[16px] leading-[1.65]">{description}</p>
       {
         !compact && (
           <div class="mt-9 flex flex-wrap gap-3">
-            <Button href={siteConfig.bookingUrl} variant="red">{siteConfig.cta.primary}</Button>
-            <Button href={siteConfig.cta.secondaryHref} variant="outline">{siteConfig.cta.secondary}</Button>
+            <Button href={siteConfig.bookingUrl} variant="primary">
+              {siteConfig.cta.primary}
+            </Button>
+            <Button href={siteConfig.cta.secondaryHref} variant="outline">
+              {siteConfig.cta.secondary}
+            </Button>
           </div>
         )
       }
@@ -41,8 +47,12 @@ const { label, lines, description, aside = false, compact = false } = Astro.prop
     {
       compact && (
         <div class="flex flex-wrap gap-3">
-          <Button href={siteConfig.bookingUrl} variant="red">{siteConfig.cta.primary}</Button>
-          <Button href="#project-form" variant="outline">{siteConfig.cta.secondary}</Button>
+          <Button href={siteConfig.bookingUrl} variant="primary">
+            {siteConfig.cta.primary}
+          </Button>
+          <Button href="#project-form" variant="outline">
+            {siteConfig.cta.secondary}
+          </Button>
         </div>
       )
     }
@@ -50,12 +60,12 @@ const { label, lines, description, aside = false, compact = false } = Astro.prop
     {
       aside && (
         <div class="border-border lg:border-l lg:pl-8">
-          <p class="flex items-center gap-2 font-mono text-xs text-text">
-            <span class="size-1.5 bg-primary" aria-hidden="true" />
+          <p class="text-text flex items-center gap-2 font-mono text-xs">
+            <span class="bg-primary size-1.5" aria-hidden="true" />
             Currently accepting new projects
           </p>
-          <p class="mt-3 font-mono text-xs text-muted">Let's discuss your next idea.</p>
-          <p class="mt-5 max-w-xs text-sm leading-relaxed text-muted">
+          <p class="text-muted mt-3 font-mono text-xs">Let's discuss your next idea.</p>
+          <p class="text-muted mt-5 max-w-xs text-sm leading-relaxed">
             For founders getting their first product to market.
           </p>
         </div>

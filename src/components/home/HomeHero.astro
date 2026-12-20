@@ -23,7 +23,7 @@ const accent = line3Words.splice(-2).join(' ');
   >
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div
-        class="absolute inset-0 bg-[radial-gradient(60%_55%_at_82%_88%,rgba(255,46,46,0.45),transparent_70%)]"
+        class="absolute inset-0 bg-[radial-gradient(60%_55%_at_82%_88%,color-mix(in_srgb,var(--primary)_45%,transparent),transparent_70%)]"
       >
       </div>
       <!-- Animated smoke (hero-smoke.ts); the gradient above is its no-WebGL fallback -->
@@ -65,11 +65,11 @@ const accent = line3Words.splice(-2).join(' ');
         </p>
 
         <div class="lg:col-span-8 lg:col-start-5 lg:flex lg:items-end lg:justify-between lg:gap-10">
-          <p class="text-text/80 max-w-[38ch] text-[17px] leading-[1.55]">
+          <p class="text-text/80 text-lead max-w-[38ch] leading-[1.55]">
             {heroContent.subheading}
           </p>
           <div class="fade-up mt-8 flex shrink-0 flex-wrap gap-3 lg:mt-0" style="--i:2">
-            <Button href={heroContent.primaryCta.href} variant="red" class="gap-3">
+            <Button href={heroContent.primaryCta.href} variant="primary" class="gap-3">
               {heroContent.primaryCta.label}
               <span aria-hidden="true">→</span>
             </Button>
@@ -118,7 +118,7 @@ const accent = line3Words.splice(-2).join(' ');
                       class="digit-col block leading-[0.86]"
                       data-digit={ch}
                       style={`transform: translateY(-${Number(ch) * 10}%)`}
-                    ></span>
+                    />
                   </span>
                 ) : (
                   <span
@@ -186,7 +186,7 @@ const accent = line3Words.splice(-2).join(' ');
                     <path d={icon.path} />
                   </svg>
                 ) : (
-                  <span class="font-mono text-[13px] font-medium tracking-[0.2em] uppercase">
+                  <span class="text-ui font-mono font-medium tracking-[0.2em] uppercase">
                     {name}
                   </span>
                 )}

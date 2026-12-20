@@ -68,7 +68,9 @@ export function initHeroFx(root: HTMLElement) {
 
 /** False on software-only WebGL (no GPU), where the shaders would stall the main thread. */
 function hasFastWebGL() {
-  const gl = document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true });
+  const gl = document
+    .createElement('canvas')
+    .getContext('webgl', { failIfMajorPerformanceCaveat: true });
   gl?.getExtension('WEBGL_lose_context')?.loseContext();
   return Boolean(gl);
 }
@@ -150,12 +152,14 @@ function initDots(root: HTMLElement, pointer: { x: number; y: number }, reduced:
 
   // In motion, squares (rect) are several times cheaper than arcs and look the same at this size;
   // the settled frame is drawn with round dots.
+  const vars = getComputedStyle(document.documentElement);
+  const colours = [
+    [false, vars.getPropertyValue('--text').trim()],
+    [true, vars.getPropertyValue('--primary').trim()],
+  ] as const;
   const draw = (moving = false) => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const [red, colour] of [
-      [false, '#e8ecf4'],
-      [true, '#ff2e2e'],
-    ] as const) {
+    for (const [red, colour] of colours) {
       ctx.fillStyle = colour;
       ctx.beginPath();
       for (const d of dots) {

@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn';
 import { isAbsoluteHttpUrl } from '@/lib/booking';
 import { withTrailingSlash } from '@/utils/paths';
 
-export type ButtonVariant = 'white' | 'ink' | 'red' | 'outline' | 'outline-ink';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline';
 
 export interface Props {
   href?: string;
@@ -18,7 +18,7 @@ export interface Props {
 const {
   href,
   type = 'button',
-  variant = 'white',
+  variant = 'primary',
   class: className,
   ariaLabel,
   external = false,
@@ -29,15 +29,14 @@ const isExternal = external || Boolean(href && isAbsoluteHttpUrl(href));
 const resolvedHref = href ? withTrailingSlash(href) : undefined;
 
 const variants: Record<ButtonVariant, string> = {
-  white: 'bg-primary-fill text-on-primary border-primary-fill hover:bg-text hover:border-text hover:text-bg',
-  ink: 'bg-card text-text border-border hover:border-text',
-  red: 'bg-primary-fill text-on-primary border-primary-fill hover:bg-text hover:border-text hover:text-bg',
+  primary:
+    'bg-primary-fill text-on-primary border-primary-fill hover:bg-text hover:border-text hover:text-bg',
+  secondary: 'bg-card text-text border-card hover:bg-text hover:border-text hover:text-bg',
   outline: 'bg-transparent text-text border-border hover:bg-text hover:text-bg',
-  'outline-ink': 'bg-transparent text-text border-border hover:bg-text hover:text-bg',
 };
 
 const classes = cn(
-  'inline-flex min-h-12 items-center justify-center border px-6 py-3 font-mono text-[13px] font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex min-h-12 items-center justify-center border px-6 py-3 font-mono text-ui font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50',
   variants[variant],
   className,
 );

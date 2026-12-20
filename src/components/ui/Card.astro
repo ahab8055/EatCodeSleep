@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib/cn';
+
+// Look lives in the .card class (global.css) so hover and reduced-motion stay in one place.
+type Props = HTMLAttributes<'div'> &
+  HTMLAttributes<'a'> & {
+    as?: 'div' | 'li' | 'a' | 'article';
+    /** Drop the padding, for cards whose media runs edge to edge. */
+    flush?: boolean;
+  };
+
+const { as: Tag = 'div', flush = false, class: className, ...rest } = Astro.props;
+---
+
+<Tag class={cn('card', flush && 'p-0', className)} {...rest}><slot /></Tag>

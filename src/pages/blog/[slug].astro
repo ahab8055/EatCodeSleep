@@ -2,11 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import MainLayout from '@/layouts/MainLayout.astro';
 import CtaPaper from '@/components/site/CtaPaper.astro';
-import {
-  formatPublishDate,
-  getRelatedPosts,
-  sortPostsByDate,
-} from '@/data/blog';
+import { formatPublishDate, getRelatedPosts, sortPostsByDate } from '@/data/blog';
 import { buildCanonicalUrl } from '@/utils/seo';
 import { SITE } from '@/lib/constants';
 import '@/styles/blog-prose.css';
@@ -21,9 +17,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
-const allPosts = sortPostsByDate(
-  await getCollection('blog', ({ data }) => !data.draft),
-);
+const allPosts = sortPostsByDate(await getCollection('blog', ({ data }) => !data.draft));
 const related = getRelatedPosts(allPosts, post, 3);
 const toc = headings.filter((h) => h.depth === 2);
 const canonical = buildCanonicalUrl(`/blog/${post.id}`);
@@ -118,26 +112,30 @@ const breadcrumbJsonLd = {
         </p>
         <h1 id="post-heading" class="text-h1 mt-6">{post.data.title}</h1>
         <p class="mt-6 max-w-3xl text-[18px] leading-[1.6]">{post.data.description}</p>
-        <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-          {post.data.author} · <time datetime={post.data.publishDate.toISOString()}>{formatPublishDate(post.data.publishDate)}</time> · {post.data.readingTime}
+        <p class="text-muted mt-6 font-mono text-[11px] tracking-[0.2em] uppercase">
+          {post.data.author} · <time datetime={post.data.publishDate.toISOString()}
+            >{formatPublishDate(post.data.publishDate)}</time
+          > · {post.data.readingTime}
         </p>
       </div>
     </header>
 
     <div class="paper">
-      <div class="container-ds grid gap-12 py-section lg:grid-cols-[minmax(0,1fr)_240px]">
+      <div class="container-ds py-section grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
         <div class="blog-prose max-w-[760px]">
           <Content />
         </div>
         {
           toc.length > 0 && (
             <nav class="hidden lg:block" aria-label="On this page">
-              <div class="sticky top-8 border-l-2 border-primary pl-5">
+              <div class="border-primary sticky top-8 border-l-2 pl-5">
                 <p class="text-label text-muted">On this page</p>
                 <ul class="mt-4 space-y-2.5">
                   {toc.map((h) => (
                     <li>
-                      <a href={`#${h.slug}`} class="text-sm text-muted hover:text-primary-soft">{h.text}</a>
+                      <a href={`#${h.slug}`} class="text-muted hover:text-primary-soft text-sm">
+                        {h.text}
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -153,13 +151,17 @@ const breadcrumbJsonLd = {
     related.length > 0 && (
       <section class="ink" aria-labelledby="related-heading">
         <div class="container-ds py-section">
-          <h2 id="related-heading" class="text-label text-primary-soft">Keep reading</h2>
-          <ul class="mt-6 grid gap-px bg-border md:grid-cols-3">
+          <h2 id="related-heading" class="text-label text-primary-soft">
+            Keep reading
+          </h2>
+          <ul class="bg-border mt-6 grid gap-px md:grid-cols-3">
             {related.map((r) => (
               <li class="ink">
                 <a href={`/blog/${r.id}/`} class="group block py-6 md:px-6">
-                  <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">{r.data.category}</p>
-                  <p class="text-h5 mt-2 font-display group-hover:underline">{r.data.title}</p>
+                  <p class="text-micro text-muted font-mono tracking-[0.2em] uppercase">
+                    {r.data.category}
+                  </p>
+                  <p class="text-h5 font-display mt-2 group-hover:underline">{r.data.title}</p>
                 </a>
               </li>
             ))}
