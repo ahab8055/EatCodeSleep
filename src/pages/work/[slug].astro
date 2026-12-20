@@ -5,6 +5,7 @@ import Button from '@/components/ui/Button.astro';
 import { caseStudyProjects } from '@/data/projects';
 import { buildCanonicalUrl } from '@/utils/seo';
 import { SITE } from '@/lib/constants';
+import Card from '@/components/ui/Card.astro';
 
 export async function getStaticPaths() {
   return caseStudyProjects.map((project, index) => ({
@@ -19,7 +20,9 @@ export async function getStaticPaths() {
 const { project, next } = Astro.props;
 const caseStudy = project.caseStudy!;
 const canonical = buildCanonicalUrl(`/work/${project.id}`);
-const domain = project.href.startsWith('http') ? new URL(project.href).hostname.replace(/^www\./, '') : '';
+const domain = project.href.startsWith('http')
+  ? new URL(project.href).hostname.replace(/^www\./, '')
+  : '';
 
 const breadcrumbJsonLd = {
   type: 'BreadcrumbList',
@@ -49,7 +52,12 @@ const caseStudyJsonLd = {
   description={project.description}
   seo={{
     canonical,
-    openGraph: { title: project.title, description: project.description, url: canonical, type: 'article' },
+    openGraph: {
+      title: project.title,
+      description: project.description,
+      url: canonical,
+      type: 'article',
+    },
     twitter: { title: project.title, description: project.description },
     jsonLd: [breadcrumbJsonLd, caseStudyJsonLd],
   }}
@@ -72,13 +80,13 @@ const caseStudyJsonLd = {
             {caseStudy.overview && (
               <div>
                 <h2 class="text-label text-primary-soft">Project overview</h2>
-                <p class="mt-4 text-[17px] leading-[1.65]">{caseStudy.overview}</p>
+                <p class="text-lead mt-4 leading-[1.65]">{caseStudy.overview}</p>
               </div>
             )}
             {caseStudy.problem && (
               <div>
                 <h2 class="text-label text-primary-soft">The client's problem</h2>
-                <p class="mt-4 text-[17px] leading-[1.65]">{caseStudy.problem}</p>
+                <p class="text-lead mt-4 leading-[1.65]">{caseStudy.problem}</p>
               </div>
             )}
           </div>
@@ -86,12 +94,14 @@ const caseStudyJsonLd = {
       )
     }
 
-    <dl class="grid grid-cols-2 gap-px bg-border lg:grid-cols-4">
+    <dl class="bg-border grid grid-cols-2 gap-px lg:grid-cols-4">
       {
         caseStudy.meta.map((item) => (
           <div class="ink flex flex-col-reverse px-5 py-5 md:px-7">
-            <dd class="font-display text-base font-extrabold md:text-lg">{item.value}</dd>
-            <dt class="mb-1 font-mono text-xs uppercase tracking-[0.15em] text-muted">{item.label}</dt>
+            <dd class="font-display text-base font-black md:text-lg">{item.value}</dd>
+            <dt class="text-muted mb-1 font-mono text-xs tracking-[0.15em] uppercase">
+              {item.label}
+            </dt>
           </div>
         ))
       }
@@ -122,10 +132,10 @@ const caseStudyJsonLd = {
       <dl class="container-ds grid gap-4 md:grid-cols-3">
         {
           caseStudy.stats.map((stat) => (
-            <div class="card flex flex-col-reverse">
-              <dt class="mt-2 text-sm text-muted">{stat.label}</dt>
+            <Card class="flex flex-col-reverse">
+              <dt class="text-muted mt-2 text-sm">{stat.label}</dt>
               <dd class="text-stat text-primary-soft">{stat.value}</dd>
-            </div>
+            </Card>
           ))
         }
       </dl>
@@ -138,9 +148,9 @@ const caseStudyJsonLd = {
             {caseStudy.contribution && (
               <div>
                 <h2 class="text-label text-primary-soft">What EatCodeSleep did</h2>
-                <ul class="mt-4 border-t border-border">
+                <ul class="border-border mt-4 border-t">
                   {caseStudy.contribution.map((item) => (
-                    <li class="border-b border-border py-3 text-[16px]">{item}</li>
+                    <li class="border-border border-b py-3 text-[16px]">{item}</li>
                   ))}
                 </ul>
               </div>
@@ -148,7 +158,7 @@ const caseStudyJsonLd = {
             {caseStudy.solution && (
               <div>
                 <h2 class="text-label text-primary-soft">The solution</h2>
-                <p class="mt-4 text-[17px] leading-[1.65]">{caseStudy.solution}</p>
+                <p class="text-lead mt-4 leading-[1.65]">{caseStudy.solution}</p>
               </div>
             )}
           </div>
@@ -160,11 +170,11 @@ const caseStudyJsonLd = {
       <div class="container-ds grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div>
           <h2 id="built-heading" class="text-h2">Outcomes</h2>
-          <ul class="mt-6 border-t border-border">
+          <ul class="border-border mt-6 border-t">
             {
               project.outcomes.map((outcome, i) => (
-                <li class="flex gap-6 border-b border-border py-4 text-[16px]">
-                  <span class="font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')}</span>
+                <li class="border-border flex gap-6 border-b py-4 text-[16px]">
+                  <span class="text-muted font-mono text-xs">{String(i + 1).padStart(2, '0')}</span>
                   {outcome.label}
                 </li>
               ))

@@ -9,15 +9,20 @@ import { faqs } from '@/data/engagement';
       <p class="text-label">FAQ</p>
       <h2 id="faq-heading" class="text-h2 mt-4">Questions founders ask us.</h2>
     </div>
-    <div class="border-t border-border">
+    <div class="border-border border-t">
       {
         faqs.map((item) => (
-          <details class="group border-b border-border">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-h5 font-display [&::-webkit-details-marker]:hidden">
+          <details class="group border-border border-b">
+            <summary class="text-h5 font-display flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
               {item.q}
-              <span class="font-mono text-lg text-muted transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              <span
+                class="text-muted font-mono text-lg transition-transform group-open:rotate-45"
+                aria-hidden="true"
+              >
+                +
+              </span>
             </summary>
-            <p class="max-w-2xl pb-6 text-[15px] leading-[1.65] text-muted">{item.a}</p>
+            <p class="text-body-md text-muted max-w-2xl pb-6 leading-[1.65]">{item.a}</p>
           </details>
         ))
       }

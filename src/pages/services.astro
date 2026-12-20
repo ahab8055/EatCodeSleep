@@ -8,7 +8,7 @@ import Faq from '@/components/site/Faq.astro';
 import { servicesSection } from '@/data/services';
 import { engineeringPrinciples as principles } from '@/data/technologies';
 import { servicesPageJsonLd, servicesPageSeo } from '@/data/services-page';
-
+import Card from '@/components/ui/Card.astro';
 ---
 
 <MainLayout
@@ -45,10 +45,10 @@ import { servicesPageJsonLd, servicesPageSeo } from '@/data/services-page';
     <ul class="container-ds grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
         principles.map((p) => (
-          <li class="card">
+          <Card as="li">
             <h2 class="text-h5 font-display">{p.title}</h2>
-            <p class="mt-3 text-sm leading-relaxed text-muted">{p.description}</p>
-          </li>
+            <p class="text-muted mt-3 text-sm leading-relaxed">{p.description}</p>
+          </Card>
         ))
       }
     </ul>

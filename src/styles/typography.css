@@ -46,7 +46,7 @@
   .text-h3 {
     font-family: var(--font-display);
     font-stretch: 112%;
-    font-weight: 800;
+    font-weight: 900;
     font-size: clamp(1.375rem, 2.1vw, 1.875rem);
     line-height: 1.05;
     letter-spacing: -0.03em;
@@ -55,7 +55,7 @@
   .text-h4 {
     font-family: var(--font-display);
     font-stretch: 112%;
-    font-weight: 800;
+    font-weight: 900;
     font-size: 1.25rem;
     line-height: 1.15;
     letter-spacing: -0.015em;
@@ -65,7 +65,7 @@
   .text-h6 {
     font-family: var(--font-display);
     font-stretch: 100%;
-    font-weight: 800;
+    font-weight: 900;
     font-size: 1.0625rem;
     line-height: 1.25;
   }
